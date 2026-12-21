@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>輕漫翻 介紹</title>
+<meta name="description" content="在自己的 Windows 電腦上，把日文小說和漫畫翻成繁體中文。不需要 API 金鑰，翻譯內容不會送到雲端；支援電腦版閱讀器、Android App、iPhone 網頁版與離線書庫。">
+<meta property="og:title" content="輕漫翻：把日文小說和漫畫翻成繁體中文">
+<meta property="og:description" content="在自己的 Windows 電腦上，把日文小說和漫畫翻成繁體中文。不需要 API 金鑰，翻譯內容不會送到雲端；支援電腦版閱讀器、Android App、iPhone 網頁版與離線書庫。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F6FD0'/%3E%3Ctext x='32' y='43' font-size='28' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E輕%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F8FC}
+a{color:#1E5FB4}a:hover{color:#163F78}
+.btn:hover{filter:brightness(1.08)}
+.ghost:hover{background:#D6E6F8}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #DCE6F2;border-radius:12px;background:#FFFFFF}
+.t th,.t td{border-bottom:1px solid #DCE6F2;padding:14px 16px;text-align:left;vertical-align:top;font-size:15px;line-height:1.7}
+.t thead th{background:#EAF2FB;font-weight:700}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+<style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
+</head>
+<body>
+<div style="font-family: 'Noto Sans TC', system-ui, sans-serif; color: #15233A; background: #F4F8FC; min-height: 100vh">
+
+<header style="background: #E3EEFA; padding: 0 24px">
+<div style="max-width: 1120px; margin: 0 auto; padding: 24px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #2F6FD0; color: #FFFFFF; font-weight: 900; font-size: 17px; display: flex; align-items: center; justify-content: center">輕漫</div>
+<span style="font-size: 22px; font-weight: 700">輕漫翻</span>
+</div>
+<nav aria-label="頁面導覽" style="display: flex; gap: 18px; font-size: 15px; flex-wrap: wrap">
+<a href="#features" style="text-decoration: none">功能</a>
+<a href="#start" style="text-decoration: none">開始使用</a>
+<a href="#howto" style="text-decoration: none">使用方式</a>
+<a href="#models" style="text-decoration: none">使用的模型</a>
+<a href="#notes" style="text-decoration: none">注意事項</a>
+<a href="#faq" style="text-decoration: none">常見問題</a>
+<a href="#feedback" style="text-decoration: none">回饋問題</a>
+<a href="#legal" style="text-decoration: none">聲明</a>
+</nav>
+</div>
+<div style="max-width: 1120px; margin: 0 auto; padding: 64px 0 80px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start">
+<p style="margin: 0; font-size: 15px; font-weight: 500; color: #2F6FD0; letter-spacing: 0.06em">日文小說・漫畫 → 繁體中文</p>
+<h1 style="margin: 0; font-size: clamp(34px, 6vw, 58px); line-height: 1.2; font-weight: 900; max-width: 840px">在自己的電腦上，把日文小說和漫畫翻成中文</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.8; color: #3B4B63; max-width: 720px">輕漫翻是免費的個人作品。翻譯模型在你自己的 Windows 電腦上執行，不需要 API 金鑰，也不用註冊帳號，翻譯內容不會送到網路上的翻譯服務。打開小說、漫畫網站，按一下就整頁翻譯；漫畫圖片裡的日文直接換成中文。手機連回家裡的電腦一起用。</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a class="btn" href="https://github.com/Andy1351/qingmanfan/releases/latest" style="text-decoration: none; background: #2F6FD0; color: #FFFFFF; font-weight: 700; font-size: 17px; padding: 14px 26px; border-radius: 12px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">下載最新版</a>
+<a class="ghost" href="#start" style="text-decoration: none; color: #1E5FB4; font-weight: 500; font-size: 17px; padding: 14px 22px; border-radius: 12px; border: 1px solid #9EC2EC; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">看安裝步驟</a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #4A5A70">Windows 10／11 電腦版・Android App・iPhone 用網頁版</p>
+</div>
+</header>
+
+<section id="features" style="padding: 72px 24px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 32px; font-weight: 900">主要功能</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #3B4B63">每一項是做什麼、什麼時候用得到。</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 40px; height: 40px; border-radius: 10px; background: #E3EEFA; color: #2F6FD0; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v11H3zM8 20h8M12 16v4"></path></svg>
+</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700">電腦版閱讀器</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">像一般瀏覽器一樣打開日本的小說、漫畫網站。小說按「小說整頁翻譯」，網頁上的日文就地換成中文；漫畫按「漫畫整頁翻譯」或「螢幕翻譯」。</p>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 40px; height: 40px; border-radius: 10px; background: #E3EEFA; color: #2F6FD0; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4"></path></svg>
+</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700">漫畫圖片翻譯</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">找出圖片裡的對話框和文字、讀出日文、擦掉原文，再把中文排回去。直書、橫書跟著原圖，也可以在設定改成固定直排或橫排。</p>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 40px; height: 40px; border-radius: 10px; background: #E3EEFA; color: #2F6FD0; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l10 8-10 8zM19 5v14"></path></svg>
+</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700">連續翻譯</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">小說從這一章起連續翻 3～20 章；漫畫可以自動往下捲、自動翻頁，一話翻完自己進下一話。翻好的都存進離線書庫。</p>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 40px; height: 40px; border-radius: 10px; background: #E3EEFA; color: #2F6FD0; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-8 0v2M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6"></path></svg>
+</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700">每部作品的人名表</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">翻完會自動找出新的人名記進這部作品的人名表，之後各章用同一個譯名；同一個名字翻成好幾種寫法時，會改成人名表的寫法。人名表可以自己修改。</p>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 40px; height: 40px; border-radius: 10px; background: #E3EEFA; color: #2F6FD0; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"></path></svg>
+</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700">離線書庫</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">翻好的章節照「網站、作品、第幾話」排好存在裝置裡。出門、沒網路、家裡電腦關機時一樣可以讀。</p>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 40px; height: 40px; border-radius: 10px; background: #E3EEFA; color: #2F6FD0; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10v20H7zM11 18h2"></path></svg>
+</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700">Android App</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">掃電腦上的連線 QR 碼就連好，連回家裡的電腦翻譯小說和漫畫。小說也可以下載手機上的模型，不連電腦自己翻。</p>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 40px; height: 40px; border-radius: 10px; background: #E3EEFA; color: #2F6FD0; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg>
+</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700">iPhone 網頁版</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">用 Safari 打開電腦顯示的網址，可以加入主畫面。可以遙控電腦上的瀏覽器開網站翻譯，也可以用書籤在 Safari 裡直接把小說網頁翻成中文。</p>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 40px; height: 40px; border-radius: 10px; background: #E3EEFA; color: #2F6FD0; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6"></path></svg>
+</div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700">程式內更新</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">有新版時電腦版和手機 App 會提醒，按一下就下載並安裝；你的書庫、人名表和設定都會保留。</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="start" style="padding: 72px 24px; background: #FFFFFF; border-top: 1px solid #DCE6F2; border-bottom: 1px solid #DCE6F2">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 32px; font-weight: 900">開始使用</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #3B4B63">不管最後用電腦、Android 還是 iPhone 看，都要先在一台 Windows 電腦上裝好電腦版：翻譯是在電腦上做的。</p>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+
+<li style="display: flex; gap: 16px; align-items: flex-start; background: #F8FBFE; border: 1px solid #DCE6F2; border-radius: 14px; padding: 22px">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2F6FD0; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 17px; font-weight: 700">下載安裝程式</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">到 GitHub 下載頁，下載「輕漫翻 電腦版 安裝程式」（QingManFan-PC-Setup-版本.exe）。Windows 若跳出 SmartScreen 警告，按「其他資訊 → 仍要執行」。</p>
+</div>
+</li>
+
+<li style="display: flex; gap: 16px; align-items: flex-start; background: #F8FBFE; border: 1px solid #DCE6F2; border-radius: 14px; padding: 22px">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2F6FD0; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 17px; font-weight: 700">安裝</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">雙擊安裝程式，閱讀安裝內容與聲明，選安裝資料夾（可以選空間大的磁碟）。缺 Python、Ollama 等會列出來，勾選同意才下載。下載約 5 GB，需要 10～60 分鐘，只做一次。</p>
+</div>
+</li>
+
+<li style="display: flex; gap: 16px; align-items: flex-start; background: #F8FBFE; border: 1px solid #DCE6F2; border-radius: 14px; padding: 22px">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2F6FD0; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 17px; font-weight: 700">下載翻譯模型</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">雙擊桌面的「輕漫翻」，在「伺服器」頁選 Sakura（或 Qwen3），按「下載／更新這個模型」。選 Sakura 會一起下載 Qwen3 用來找人名。</p>
+</div>
+</li>
+
+<li style="display: flex; gap: 16px; align-items: flex-start; background: #F8FBFE; border: 1px solid #DCE6F2; border-radius: 14px; padding: 22px">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2F6FD0; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">4</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 17px; font-weight: 700">啟動伺服器</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">按「▶ 啟動伺服器」，等到出現「可以開啟網頁了」。也可以勾選「開啟時自動啟動伺服器」。</p>
+</div>
+</li>
+
+<li style="display: flex; gap: 16px; align-items: flex-start; background: #F8FBFE; border: 1px solid #DCE6F2; border-radius: 14px; padding: 22px">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2F6FD0; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">5</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 17px; font-weight: 700">在電腦上看</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">按「開啟閱讀器」，在網址列打開小說或漫畫網站的章節，按整頁翻譯。</p>
+</div>
+</li>
+
+<li style="display: flex; gap: 16px; align-items: flex-start; background: #F8FBFE; border: 1px solid #DCE6F2; border-radius: 14px; padding: 22px">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2F6FD0; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">6</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 17px; font-weight: 700">在手機上看</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">按「連線 QR…」。Android App 在「設定 → 掃描 QR 碼連線」掃描；iPhone 用 Safari 打開畫面上的網址，再「分享 → 加入主畫面」。</p>
+</div>
+</li>
+
+</ol>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
+<a class="btn" href="https://github.com/Andy1351/qingmanfan/releases/latest" style="text-decoration: none; background: #2F6FD0; color: #FFFFFF; font-weight: 700; font-size: 16px; padding: 12px 22px; border-radius: 12px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">前往下載頁</a>
+<span style="font-size: 14px; color: #4A5A70">電腦版下載「QingManFan-PC-Setup-版本.exe」；已經裝好的人在程式裡按「檢查更新」。</span>
+</div>
+</div>
+</section>
+
+<section id="howto" style="padding: 72px 24px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-size: 32px; font-weight: 900">使用方式</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 20px">
+
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 21px; font-weight: 700">電腦閱讀器</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">桌面「輕漫翻」→「開啟閱讀器」。上排是網址列和書籤，第二排是常用網站、人名表、離線書庫。</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
+
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">小說：打開章節，按「小說整頁翻譯」；「連續翻譯 ▾」可以連續翻 3／5／10／20 章並存起來，或開「翻到下一章時自動翻譯」</li>
+
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">往下捲的漫畫：按「漫畫整頁翻譯」；連續翻譯會自動捲動、存起來、換下一話</li>
+
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">一頁一頁翻的漫畫：按「螢幕翻譯」，或在連續翻譯選翻頁方向和頁數，翻到最後一頁自己停下來</li>
+
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">翻好的內容在「離線書庫」，沒網路也能看</li>
+
+</ul>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 21px; font-weight: 700">Android App</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">從 GitHub 下載「輕漫翻 手機版 App」（.apk）安裝。第一次打開，在電腦的輕漫翻按「連線 QR…」，App 的「設定 → 掃描 QR 碼連線」掃描就連好。</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
+
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">上方有小說、漫畫網站按鈕；打開章節後按「小說整頁」「漫畫整頁」</li>
+
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">「設定 → 這一頁 → 連續翻譯…」可以一次翻好幾章、好幾話並存起來</li>
+
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">不連電腦時：在「設定 → 翻譯引擎」下載手機上的 Sakura、Qwen 或 Google 離線翻譯來翻小說</li>
+
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">網址變了（換了 Wi-Fi）就按「自動搜尋電腦」</li>
+
+</ul>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 21px; font-weight: 700">iPhone／網頁版</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">用 Safari 打開電腦版顯示的網址（或掃「iPhone／網頁」那張 QR 碼），建議「分享 → 加入主畫面」，以後都從主畫面圖示打開。</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
+
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">「瀏覽」分頁：遙控電腦上的瀏覽器開網站，切換「翻譯小說／漫畫／網頁」，各有連續翻譯並存起來</li>
+
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">書籤翻譯：在「設定 → 瀏覽」複製書籤，存成 Safari 書籤；之後在小說網頁點它，日文就地換成中文（要用 https 網址）</li>
+
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">「書庫 → 離線」：存起來的章節存在 iPhone 上，電腦關機也能讀</li>
+
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">Safari 分頁和主畫面圖示的書庫是分開的，平常固定用同一個</li>
+
+</ul>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 21px; font-weight: 700">出門在外</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">手機和電腦都安裝 Tailscale、登入同一個帳號，家裡的電腦保持開機、伺服器執行中，就能在外面連回去翻譯。</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
+
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">電腦版按「啟用 https 網址」，iPhone 用那個 https 網址打開，Safari 不會跳警告</li>
+
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">在家也用同一個網址，離線書庫才不會分成兩份</li>
+
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">只想在外面讀已經翻好的章節：出門前先用連續翻譯存進離線書庫，電腦關機也能讀</li>
+
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">不要把伺服器直接開放到網際網路上，請保留連線密碼</li>
+
+</ul>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="models" style="padding: 72px 24px; background: #FFFFFF; border-top: 1px solid #DCE6F2; border-bottom: 1px solid #DCE6F2">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 32px; font-weight: 900">使用的模型</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #3B4B63">翻譯模型透過 Ollama 在電腦上執行，在程式的「伺服器」頁按「下載／更新這個模型」才會下載。程式會讀電腦的記憶體和顯示卡，只列出放得進的大小。模型檔不包在輕漫翻裡，權利屬於各自的作者。</p>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 720px">
+<thead>
+<tr><th scope="col" style="width: 22%">模型</th><th scope="col" style="width: 38%">用在哪裡</th><th scope="col" style="width: 18%">大小</th><th scope="col" style="width: 22%">授權</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Sakura（SakuraLLM）</th><td>主要的翻譯模型，專為日文輕小說、動漫翻中文訓練</td><td>7B 約 4.3／6.3 GB；14B 約 8.2～12.1 GB</td><td>CC BY-NC-SA 4.0，只限非商業用途</td></tr>
+<tr><th scope="row">Qwen3（Qwen 團隊）</th><td>輔助模型：自動找人名、補翻 Sakura 翻不出來的句子；也可以當主要翻譯</td><td>1.7B～32B；8B 約 5.2 GB</td><td>Apache 2.0</td></tr>
+<tr><th scope="row">comic-text-and-bubble-detector</th><td>找出漫畫圖片裡的文字和對話框位置</td><td>第一次翻漫畫時自動下載</td><td>依模型頁面</td></tr>
+<tr><th scope="row">manga-ocr、RapidOCR</th><td>讀出漫畫圖片裡的日文</td><td>隨程式安裝</td><td>各自的開源授權</td></tr>
+<tr><th scope="row">LaMa</th><td>擦掉圖片裡的原文，補回背景</td><td>隨程式安裝</td><td>各自的開源授權</td></tr>
+<tr><th scope="row">手機上的模型</th><td>Android App 不連電腦時自己翻小說：Sakura 1.5B／7B、Qwen3 0.6B、Google 離線翻譯（ML Kit）</td><td>約 1～4.3 GB</td><td>同上；ML Kit 依 Google 條款</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.8; color: #4A5A70">一般建議：顯示卡記憶體 8 GB 的電腦用 Sakura 7B 翻譯、Qwen3 8B 找人名。兩個模型不能同時放進 8 GB 顯示卡，換模型時要等 30～60 秒，畫面上會顯示正在換。</p>
+</div>
+</section>
+
+<section id="notes" style="padding: 72px 24px">
+<div style="max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 900">需要的環境</h2>
+<ul style="margin: 0; padding-left: 22px; font-size: 15px; line-height: 2; color: #3B4B63">
+<li>電腦：Windows 10／11（64 位元）</li>
+<li>有 NVIDIA 顯示卡時翻譯較快，建議顯示卡記憶體 8 GB 以上；沒有顯示卡也能用處理器翻譯，速度較慢</li>
+<li>Python 3.10～3.12、Visual C++ 可轉散發套件、Ollama：電腦沒有時，安裝程式會列出來，你勾選同意才從官方網站下載</li>
+<li>安裝下載約 5 GB、完成後約佔 10 GB 以上；每個翻譯模型另外約 5 GB</li>
+<li>Android App：Android 10 以上、64 位元（arm64）</li>
+<li>iPhone：Safari；出門在外連線要用 https 網址</li>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 900">注意事項</h2>
+<ul style="margin: 0; padding-left: 22px; font-size: 15px; line-height: 2; color: #3B4B63">
+<li>翻譯由模型產生，可能有錯字、漏譯、人稱或性別錯誤，只供參考</li>
+<li>程式不內建任何小說或漫畫，請只翻譯你有權閱讀的內容，離線書庫的譯文只供個人使用</li>
+<li>Sakura 模型只限非商業用途</li>
+<li>安裝程式沒有數位簽章，Windows SmartScreen 或防毒軟體可能跳出警告；請只從本頁的 GitHub 下載</li>
+<li>翻譯時顯示卡會滿載，電腦會變熱、風扇變大聲，同時玩遊戲會變慢</li>
+<li>連線 QR 碼裡有連線密碼，不要截圖給別人</li>
+<li>遙控瀏覽器開的是電腦上的瀏覽器，不建議在裡面登入重要帳號</li>
+<li>Android App 不是從 Google Play 安裝，安裝時要允許「安裝不明應用程式」</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="faq" style="padding: 72px 24px; background: #FFFFFF; border-top: 1px solid #DCE6F2; border-bottom: 1px solid #DCE6F2">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0 0 4px; font-size: 32px; font-weight: 900">常見問題</h2>
+
+<details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
+<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">手機連不上電腦？</summary>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">確認手機和電腦連同一個 Wi-Fi、電腦的伺服器已啟動。Windows 把網路設成「公用網路」時會擋住手機，請改成「私人網路」。還是不行，按啟動器的「自我檢查」，它會用白話寫出哪裡不對、怎麼處理。</p>
+</details>
+
+<details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
+<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">第一次翻譯為什麼比較慢？</summary>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">模型要先載入顯示卡，第一次約需 30～60 秒，畫面上會顯示正在載入。找人名時要換另一個模型，翻完會自動換回來。</p>
+</details>
+
+<details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
+<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">人名翻得不一致怎麼辦？</summary>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">打開「人名表」，把那個名字改成你要的譯名並儲存，之後的章節都會照人名表翻。</p>
+</details>
+
+<details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
+<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">沒有 NVIDIA 顯示卡可以用嗎？</summary>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">可以，程式會改用處理器執行，速度慢很多。程式會依你的電腦列出跑得動的模型大小。</p>
+</details>
+
+<details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
+<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">iPhone 有 App 嗎？</summary>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">沒有，iPhone 用 Safari 的網頁版。加入主畫面後用起來像 App，離線書庫也存在 iPhone 上。</p>
+</details>
+
+<details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
+<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">怎麼解除安裝？</summary>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">在安裝資料夾雙擊 uninstall.bat，或到 Windows「設定 → 應用程式」。Python、Ollama 和已下載的模型要另外在「應用程式」解除安裝。</p>
+</details>
+
+</div>
+</section>
+
+<section id="feedback" style="padding: 72px 24px">
+<div style="max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 32px; font-weight: 900">回饋問題</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #3B4B63">遇到錯誤、翻譯很怪，或有想要的功能，可以用 Email 寄給作者，或到 GitHub 的 Issues 頁面留言（要有 GitHub 帳號）。在 GitHub 留言時，作者也會收到 Email 通知。</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a class="btn" href="mailto:an4372657@gmail.com?subject=%E8%BC%95%E6%BC%AB%E7%BF%BB%20%E5%95%8F%E9%A1%8C%E5%9B%9E%E5%A0%B1&amp;body=%E8%BC%95%E6%BC%AB%E7%BF%BB%E7%89%88%E6%9C%AC%EF%BC%9A%0A%E8%A3%9D%E7%BD%AE%EF%BC%88%E9%9B%BB%E8%85%A6%EF%BC%8FAndroid%EF%BC%8FiPhone%EF%BC%89%EF%BC%9A%0A%E5%81%9A%E4%BA%86%E4%BB%80%E9%BA%BC%EF%BC%9A%0A%E9%A0%90%E6%9C%9F%E6%9C%83%E6%80%8E%E6%A8%A3%EF%BC%9A%0A%E5%AF%A6%E9%9A%9B%E7%99%BC%E7%94%9F%E4%BB%80%E9%BA%BC%EF%BC%9A%0A%0A%EF%BC%88%E5%8F%AF%E4%BB%A5%E9%99%84%E4%B8%8A%E6%88%AA%E5%9C%96%E3%80%81%E8%9E%A2%E5%B9%95%E9%8C%84%E5%BD%B1%E6%88%96%E8%A8%BA%E6%96%B7%E5%8C%85%EF%BC%89%0A" style="text-decoration: none; background: #2F6FD0; color: #FFFFFF; font-weight: 700; font-size: 16px; padding: 12px 22px; border-radius: 12px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">用 Email 回報</a>
+<a class="ghost" href="https://github.com/Andy1351/qingmanfan/issues/new" style="text-decoration: none; color: #1E5FB4; font-size: 16px; padding: 12px 20px; border-radius: 12px; border: 1px solid #9EC2EC; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">在 GitHub 回報</a>
+<a class="ghost" href="https://github.com/Andy1351/qingmanfan/issues" style="text-decoration: none; color: #1E5FB4; font-size: 16px; padding: 12px 20px; border-radius: 12px; border: 1px solid #9EC2EC; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">看別人回報過的問題</a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #4A5A70">Email：<a href="mailto:an4372657@gmail.com">an4372657@gmail.com</a></p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">回報時請附上</h3>
+<ol style="margin: 0; padding-left: 22px; font-size: 15px; line-height: 1.9; color: #3B4B63">
+<li>輕漫翻的版本（程式的「設定 → 關於」）和你用的裝置：電腦、Android 或 iPhone</li>
+<li>做了什麼、預期會怎樣、實際發生什麼</li>
+<li>截圖或螢幕錄影</li>
+<li>電腦版的診斷包：啟動器按「自我檢查」→「匯出診斷包」</li>
+</ol>
+<p style="margin: 0; font-size: 14px; line-height: 1.8; color: #4A5A70">診斷包裡的連線密碼已經遮住，但紀錄可能有你看過的網址和作品名稱，傳之前可以先打開看看。GitHub Issues 的內容是公開的，Email 只有作者看得到。</p>
+</div>
+</div>
+</section>
+
+<section id="legal" style="padding: 72px 24px; background: #FFFFFF; border-top: 1px solid #DCE6F2">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 32px; font-weight: 900">聲明</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
+<div style="border: 1px solid #DCE6F2; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px; background: #F8FBFE">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">使用條款暨免責聲明</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">本程式是非官方的個人作品，與任何作者、出版社、網站及第三方都沒有關係。按「現況」免費提供，不保證翻譯正確或不會出錯；因使用而產生的任何損害，作者不負責。</p>
+</div>
+<div style="border: 1px solid #DCE6F2; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px; background: #F8FBFE">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">隱私權政策</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">作者沒有伺服器，不收集你的資料，沒有廣告和遙測。書庫、人名表、設定都只存在你自己的裝置。檢查更新只向 GitHub 送出程式名稱和版本號，可以在設定裡關閉。</p>
+</div>
+<div style="border: 1px solid #DCE6F2; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px; background: #F8FBFE">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">著作權與第三方授權</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">請自行確保你有權閱讀、翻譯所處理的內容，並遵守著作權法和各網站的規範。Python、Ollama、各模型等第三方軟體各有自己的授權；Sakura 只限非商業用途。</p>
+</div>
+</div>
+<div><a class="ghost" href="legal.html" style="text-decoration: none; color: #1E5FB4; font-weight: 500; font-size: 16px; padding: 12px 20px; border-radius: 12px; border: 1px solid #9EC2EC; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">閱讀完整條款、隱私權政策與第三方授權</a></div>
+<p style="margin: 0; font-size: 14px; color: #4A5A70">程式裡也看得到：電腦版「法律與隱私」、網頁和手機 App 的「設定 → 關於」、程式資料夾的「免責聲明.md」「第三方授權.md」。</p>
+</div>
+</section>
+
+<footer style="padding: 32px 24px 48px; border-top: 1px solid #DCE6F2">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: #4A5A70">
+<span>輕漫翻　非官方個人作品</span>
+<a href="https://github.com/Andy1351/qingmanfan">github.com/Andy1351/qingmanfan</a>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
