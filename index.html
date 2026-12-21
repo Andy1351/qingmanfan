@@ -150,7 +150,7 @@ a{color:#1E5FB4}a:hover{color:#163F78}
 <span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2F6FD0; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h3 style="margin: 0; font-size: 17px; font-weight: 700">安裝</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">雙擊安裝程式，閱讀安裝內容與聲明，選安裝資料夾（可以選空間大的磁碟）。缺 Python、Ollama 等會列出來，勾選同意才下載。下載約 5 GB，需要 10～60 分鐘，只做一次。</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">雙擊安裝程式，閱讀安裝內容與聲明，選安裝資料夾（可以選空間大的磁碟）。缺 Python、Ollama 等會列出來，勾選同意才下載。安裝程式會依顯示卡選擇要裝的套件，下載約 2～5 GB，需要 10～60 分鐘，只做一次。</p>
 </div>
 </li>
 
@@ -298,9 +298,11 @@ a{color:#1E5FB4}a:hover{color:#163F78}
 <h2 style="margin: 0; font-size: 28px; font-weight: 900">需要的環境</h2>
 <ul style="margin: 0; padding-left: 22px; font-size: 15px; line-height: 2; color: #3B4B63">
 <li>電腦：Windows 10／11（64 位元）</li>
-<li>有 NVIDIA 顯示卡時翻譯較快，建議顯示卡記憶體 8 GB 以上；沒有顯示卡也能用處理器翻譯，速度較慢</li>
+<li>NVIDIA 顯示卡：翻譯和漫畫圖片處理都用顯示卡</li>
+<li>AMD／Intel 顯示卡：翻譯模型由 Ollama 用顯示卡執行（AMD 用 ROCm 或 Vulkan），漫畫圖片的辨識與擦字用處理器，速度較慢</li>
+<li>建議顯示卡記憶體 8 GB 以上；沒有顯示卡也能用處理器，速度較慢</li>
 <li>Python 3.10～3.12、Visual C++ 可轉散發套件、Ollama：電腦沒有時，安裝程式會列出來，你勾選同意才從官方網站下載</li>
-<li>安裝下載約 5 GB、完成後約佔 10 GB 以上；每個翻譯模型另外約 5 GB</li>
+<li>安裝下載約 5 GB（沒有 NVIDIA 顯示卡時約 2 GB）；每個翻譯模型另外約 5 GB</li>
 <li>Android App：Android 10 以上、64 位元（arm64）</li>
 <li>iPhone：Safari；出門在外連線要用 https 網址</li>
 </ul>
@@ -341,8 +343,13 @@ a{color:#1E5FB4}a:hover{color:#163F78}
 </details>
 
 <details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
-<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">沒有 NVIDIA 顯示卡可以用嗎？</summary>
-<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">可以，程式會改用處理器執行，速度慢很多。程式會依你的電腦列出跑得動的模型大小。</p>
+<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">AMD 顯示卡可以用嗎？</summary>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">可以。翻譯模型（Sakura、Qwen3）由 Ollama 用 AMD 顯示卡執行：RX 7000、9000 系列用 ROCm，其他 Radeon 用顯示卡驅動裡的 Vulkan，請先安裝最新的 AMD 驅動。漫畫圖片的辨識與擦字只支援 NVIDIA 顯示卡，在 AMD 電腦上用處理器執行，每頁會慢一些；小說不受影響。安裝程式會自動裝小很多的處理器版 PyTorch。</p>
+</details>
+
+<details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
+<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">沒有顯示卡可以用嗎？</summary>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">可以，全部改用處理器執行，速度慢很多。程式會依你的電腦列出跑得動的模型大小。</p>
 </details>
 
 <details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
