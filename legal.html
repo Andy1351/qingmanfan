@@ -69,7 +69,7 @@ a{color:#1E5FB4}a:hover{color:#163F78}
 <p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">本條款可能隨版本更新而修改。更新後的文字會放在「法律與隱私」與免責聲明.md，並提高版本號。繼續使用即表示你接受更新後的條款。</p>
 </section>
 <section id="privacy" style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0 0 8px; font-size: 26px; font-weight: 900">隱私權政策<span style="font-size: 15px; font-weight: 500; color: #4A5A70">　版本 1.2</span></h2>
+<h2 style="margin: 0 0 8px; font-size: 26px; font-weight: 900">隱私權政策<span style="font-size: 15px; font-weight: 500; color: #4A5A70">　版本 1.4</span></h2>
 <p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">這份政策說明輕漫翻（電腦版、手機 App、網頁介面、閱讀器、安裝程式，以下合稱「本程式」）會處理哪些資料、資料放在哪裡、什麼時候會送到哪裡。一句話：作者沒有伺服器，也不收集你的資料；你的資料都留在你自己的裝置上。</p>
 <h3 style="margin: 20px 0 4px; font-size: 18px; font-weight: 700">一、作者不會收集什麼</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">1. 本程式沒有作者的伺服器：沒有集中式的翻譯伺服器，沒有集中式的書庫儲存服務，也沒有帳號系統。</p>
@@ -79,15 +79,17 @@ a{color:#1E5FB4}a:hover{color:#163F78}
 <p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">1. 書籤、閱讀紀錄、離線書庫（存下來的譯文與圖片）、人名表、設定：電腦版放在程式資料夾的 data 與 desktop-data；手機 App 放在 App 自己的儲存空間；網頁介面放在你瀏覽器的本機儲存（localStorage）。</p>
 <p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">2. 本程式不保存、也不使用任何第三方 AI 服務的金鑰（API key）。舊版曾提供「用自己的雲端 AI 金鑰」的功能，已經完全移除；舊版留在電腦上的金鑰與相關設定，在新版啟動時會被自動刪除。</p>
 <p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">3. 連線密碼與連線 QR：電腦版會自己產生一組連線密碼（存在 launcher-settings.json），讓同一個網路的陌生人不能用你的電腦翻譯。連線 QR 只畫在你自己的電腦螢幕上，手機掃了之後把網址和密碼存在手機裡；不會傳給作者。</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">4. 翻譯快取與備份：翻過的漫畫頁可以暫存在電腦的 data\page-cache（讓同一頁不用重翻；你可以在啟動器設定大小上限或清除）。「備份」是你自己按下去才會產生的檔案，只含書庫、人名表與一般設定，不含連線密碼；備份檔放在哪裡、要不要給別人，由你決定。伺服器也會在 server\debug 暫存最近 12 頁的除錯圖片與辨識結果（用來檢查翻得不好的頁面，只在你的電腦上，不會傳給任何人）；可以隨時刪除這個資料夾，或設定環境變數 MT_DEBUG=0 關閉。</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">5. 紀錄與診斷：用來除錯的紀錄檔（電腦的 server-log.txt、logs\app.log，手機 App 的「紀錄與診斷」）可能含有你看過的網址、作品名稱與錯誤訊息，但不含完整譯文與連線密碼。它們只存在你的裝置上；分享給別人之前請自己檢查。</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">4. 匯入的檔案：你用「匯入檔案」加進來的小說、漫畫、遊戲文字，會複製一份到你自己電腦的 data\imports，和譯文放在一起；不會傳給作者或任何雲端服務。在匯入清單按「刪除」，或在「隱私與資料」清除，就會刪掉。</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">5. 翻譯快取與備份：翻過的漫畫頁可以暫存在電腦的 data\page-cache（讓同一頁不用重翻；你可以在啟動器設定大小上限或清除）。「備份」是你自己按下去才會產生的檔案，只含書庫、人名表與一般設定，不含連線密碼；備份檔放在哪裡、要不要給別人，由你決定。伺服器也會在 server\debug 暫存最近 12 頁的除錯圖片與辨識結果（用來檢查翻得不好的頁面，只在你的電腦上，不會傳給任何人）；可以隨時刪除這個資料夾，或設定環境變數 MT_DEBUG=0 關閉。</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">6. 紀錄與診斷：用來除錯的紀錄檔（電腦的 server-log.txt、logs\app.log，手機 App 的「紀錄與診斷」）可能含有你看過的網址、作品名稱與錯誤訊息，但不含完整譯文與連線密碼。它們只存在你的裝置上；分享給別人之前請自己檢查。</p>
 <h3 style="margin: 20px 0 4px; font-size: 18px; font-weight: 700">三、什麼時候資料會離開你的裝置（只在你使用那個功能時）</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">1. 手機連回你自己的電腦翻譯：手機把要翻譯的文字（有時還有圖片）傳到你自己電腦上的伺服器。連線可以走你家的網路，或你自己設定的 Tailscale 私人網路。資料在你自己的裝置之間流動；Tailscale 是第三方服務，它的隱私政策由它負責，作者看不到。</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">2. 本程式不會把你要翻譯的文字送到任何雲端 AI 服務；電腦版與手機本地模型的翻譯都在你自己的裝置上進行。</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">2. 小說正文與漫畫圖片的翻譯不會送到任何雲端服務；電腦版與手機本地模型的翻譯都在你自己的裝置上進行。</p>
 <p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">3. 手機本地 AI 模型：翻譯在手機上進行，文字不會送出。下載模型時，你的裝置會連到模型的下載網站（例如 Hugging Face、Google 的 ML Kit 模型伺服器、Ollama），對方會看到一般的連線資訊（IP 位址等）。手機的 Google 離線翻譯使用 Google ML Kit，Google 可能依它的政策處理使用資訊。</p>
 <p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">4. 安裝電腦版：安裝程式會從官方網站下載 Python、Visual C++ 可轉散發套件、Ollama，並從套件庫（PyPI、PyTorch 等）下載套件。這些網站會看到你的連線資訊。</p>
 <p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">5. 瀏覽網站：閱讀器、遙控瀏覽器、網頁介面開啟的網站，會依它們自己的政策收集你的連線資訊與 Cookie。登入資訊（Cookie）存在你自己的電腦上。</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">6. 檢查更新：電腦版與手機 App 預設會每隔幾個小時向 GitHub（api.github.com）查一次最新版本號，請求裡只有程式名稱和目前版本號，不含你的資料；GitHub 會看到你的連線資訊（例如 IP 位址）。你在設定裡可以關閉自動檢查。只有你按「立即更新／下載並安裝」時，才會從 github.com 下載新版。</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">6. 網站介面的翻譯（只有電腦版閱讀器）：網頁上選單、按鈕這類短文字，預設用 Google 翻譯，這些文字會送到 Google，Google 依它的政策處理。在閱讀器的設定把「網站介面翻譯用」改成「本機模型」，就不會送出。</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">7. 檢查更新：電腦版與手機 App 預設會每隔幾個小時向 GitHub（api.github.com）查一次最新版本號，請求裡只有程式名稱和目前版本號，不含你的資料；GitHub 會看到你的連線資訊（例如 IP 位址）。你在設定裡可以關閉自動檢查。只有你按「立即更新／下載並安裝」時，才會從 github.com 下載新版。</p>
 <h3 style="margin: 20px 0 4px; font-size: 18px; font-weight: 700">四、資料的使用目的</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3B4B63">你的資料只用來讓本程式運作：翻譯、顯示、離線閱讀、記住你的設定與進度。不用於行銷、廣告、分析或販售。</p>
 <h3 style="margin: 20px 0 4px; font-size: 18px; font-weight: 700">五、你的選擇與權利</h3>
