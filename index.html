@@ -35,6 +35,7 @@ a{color:#1E5FB4}a:hover{color:#163F78}
 <a href="#features" style="text-decoration: none">功能</a>
 <a href="#start" style="text-decoration: none">開始使用</a>
 <a href="#howto" style="text-decoration: none">使用方式</a>
+<a href="#backup" style="text-decoration: none">備份與還原</a>
 <a href="#models" style="text-decoration: none">使用的模型</a>
 <a href="#notes" style="text-decoration: none">注意事項</a>
 <a href="#faq" style="text-decoration: none">常見問題</a>
@@ -99,7 +100,7 @@ a{color:#1E5FB4}a:hover{color:#163F78}
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"></path></svg>
 </div>
 <h3 style="margin: 0; font-size: 19px; font-weight: 700">離線書庫</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">翻好的章節照「網站、作品、第幾話」排好存在裝置裡。出門、沒網路、家裡電腦關機時一樣可以讀。</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">翻好的章節照「網站、作品、第幾話」排好存在裝置裡。出門、沒網路、家裡電腦關機時一樣可以讀。手機 App 和網頁版的書庫可以備份到電腦，重新安裝後再還原。</p>
 </div>
 
 <div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
@@ -264,6 +265,43 @@ a{color:#1E5FB4}a:hover{color:#163F78}
 </div>
 
 </div>
+<div id="backup" style="display: flex; flex-direction: column; gap: 10px; margin-top: 28px; scroll-margin-top: 80px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 900">備份與還原</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #3B4B63">換電腦、重灌或解除安裝前，把書庫和人名表存一份，重新安裝後再放回來。手機 App 和網頁的書庫備份、從資料夾還原，需要 v1.1.2 以後的版本。</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 20px">
+
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 21px; font-weight: 700">備份</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">電腦上的備份是一個 zip 檔，存在你選的位置，不會上傳到任何地方。</p>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px">
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">手機 App 或網頁版：打開離線書庫，按「備份到電腦」。也可以勾選「存進書庫後自動備份到電腦」（預設關閉）</li>
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">電腦：在輕漫翻按「備份與還原…」→「備份…」，選擇存檔位置。電腦閱讀器的書庫、人名表、閱讀器設定，和手機、網頁已經備份到電腦的書庫，會一起包進去</li>
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">解除安裝時也可以勾選「刪除前先把人名表、離線書庫備份到桌面」，會在桌面存一個 zip；備份沒有成功時，不會刪除任何東西</li>
+</ol>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 21px; font-weight: 700">還原</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">先還原電腦，再到手機 App 或網頁拿回各自的書庫。</p>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px">
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">電腦：停止伺服器、關閉閱讀器，按「備份與還原…」→「從備份檔還原…」，選擇 zip。舊版解除安裝留在桌面的「翻譯備份」資料夾，用「從資料夾還原…」</li>
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">重新開啟輕漫翻，啟動伺服器</li>
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">手機 App 或網頁版：連上電腦，打開離線書庫，按「從電腦還原」</li>
+</ol>
+</div>
+
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 24px 28px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">備份前請先知道</h3>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">在電腦還原，會用備份取代目前的書庫、人名表和閱讀器設定，不是合併；取代之前會先把目前的資料存到「文件\輕漫翻備份」</li>
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">手機 App 和網頁的「從電腦還原」只補上缺少的章節，不會改動已經有的章節</li>
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">手機 App 和網頁的備份是分開的，不能互相還原</li>
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">在手機或網頁刪除章節，不會刪掉電腦上的備份；要刪除，請到「隱私與資料」</li>
+<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">備份檔裡沒有連線密碼、網站的登入資料和程式紀錄；換電腦後要重新掃描連線 QR 碼</li>
+</ul>
+</div>
 </div>
 </section>
 
@@ -358,8 +396,13 @@ a{color:#1E5FB4}a:hover{color:#163F78}
 </details>
 
 <details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
+<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">重新安裝後，書庫和人名表怎麼放回來？</summary>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">解除安裝前要先備份，沒有備份就不能還原。做法請看上面的<a href="#backup">備份與還原</a>。程式內更新不會動到這些資料，不需要還原。</p>
+</details>
+
+<details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
 <summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">怎麼解除安裝？</summary>
-<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">在安裝資料夾雙擊 uninstall.bat，或到 Windows「設定 → 應用程式」。Python、Ollama 和已下載的模型要另外在「應用程式」解除安裝。</p>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">在安裝資料夾雙擊 uninstall.bat，或到 Windows「設定 → 應用程式」。想保留書庫和人名表，請先勾選備份。Python、Ollama 和已下載的模型要另外在「應用程式」解除安裝。</p>
 </details>
 
 </div>
