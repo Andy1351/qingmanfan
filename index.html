@@ -3,465 +3,357 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>輕漫翻 介紹</title>
+<title>輕漫翻：把日文小說和漫畫翻成繁體中文</title>
 <meta name="description" content="在自己的 Windows 電腦上，把日文小說和漫畫翻成繁體中文。不需要 API 金鑰，翻譯內容不會送到雲端；支援電腦版閱讀器、Android App、iPhone 網頁版與離線書庫。">
 <meta property="og:title" content="輕漫翻：把日文小說和漫畫翻成繁體中文">
 <meta property="og:description" content="在自己的 Windows 電腦上，把日文小說和漫畫翻成繁體中文。不需要 API 金鑰，翻譯內容不會送到雲端；支援電腦版閱讀器、Android App、iPhone 網頁版與離線書庫。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F6FD0'/%3E%3Ctext x='32' y='43' font-size='28' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E輕%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A6FE8'/%3E%3Ctext x='32' y='43' font-size='28' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E輕%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F4F8FC}
-a{color:#1E5FB4}a:hover{color:#163F78}
-.btn:hover{filter:brightness(1.08)}
-.ghost:hover{background:#D6E6F8}
-.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #DCE6F2;border-radius:12px;background:#FFFFFF}
-.t th,.t td{border-bottom:1px solid #DCE6F2;padding:14px 16px;text-align:left;vertical-align:top;font-size:15px;line-height:1.7}
-.t thead th{background:#EAF2FB;font-weight:700}
-.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+:root{--ink:#1C1A1F;--sub:#55525B;--paper:#FFFFFF;--sora:#DCE8F6;--wakaba:#E2EEDC;--momo:#F8E1DE;--act:#0A6FE8;--link:#0A5AC0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.85 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol,figure,table{margin:0}
+h1,h2{font-weight:900;line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,76px);line-height:1.16;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,44px)}
+h3{font-size:20px;font-weight:700;line-height:1.5}
+a{color:var(--link)}a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+.band{padding:88px 0}
+.sora{background:var(--sora)}.wakaba{background:var(--wakaba)}.momo{background:var(--momo)}
+.sub{color:var(--sub);max-width:40em}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:var(--paper)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.main{background:var(--act);border-color:var(--act);color:#fff}
+.btn.main:hover{background:#0857B8;border-color:#0857B8;color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+/* top */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.top .w{display:flex;align-items:center;gap:28px;height:60px}
+.name{font-weight:900;font-size:21px;color:var(--ink);text-decoration:none;flex:none}
+.top nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;flex:1;font-size:15px;white-space:nowrap}
+.top nav a{color:var(--ink);text-decoration:none;padding:16px 0}
+.top nav a:hover{color:var(--link)}
+.top .get{flex:none;font-weight:700;font-size:15px;color:#fff;background:var(--act);padding:7px 16px;text-decoration:none}
+.top .get:hover{background:#0857B8}
+/* opening */
+.open{padding:64px 0 88px;background:linear-gradient(var(--paper) 62%,var(--sora) 62%)}
+.open .txt{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px 56px;align-items:end;margin-bottom:44px}
+.open .btns{margin-top:22px}
+.open .fine{font-size:15px;color:var(--sub);margin-top:14px}
+/* the reader you can press */
+.demo{border:2px solid var(--ink);background:var(--paper)}
+.dbar{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#F4F4F7;border-bottom:2px solid var(--ink);color:var(--link)}
+.adr{flex:1;min-width:0;background:#E4E4EA;color:var(--ink);font-size:14px;line-height:1.4;padding:8px 12px;border-radius:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go{font-family:inherit;font-weight:700;font-size:15px;line-height:1.4;background:var(--act);color:#fff;border:0;border-radius:9px;min-width:92px;min-height:40px;padding:0 18px;cursor:pointer}
+.go.run{background:#C62820}
+.kinds{display:flex;border:2px solid var(--ink);width:max-content;margin-bottom:-2px;background:var(--paper)}
+.kinds button{font-family:inherit;font-weight:700;font-size:16px;line-height:1.4;border:0;background:none;color:var(--ink);padding:0 26px;min-height:46px;cursor:pointer}
+.kinds button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.stage{position:relative}
+.manga{display:grid;grid-template-columns:1fr 1.24fr;grid-template-rows:1fr 1fr;gap:12px;padding:14px;aspect-ratio:1.72;background:var(--paper)}
+.pn{position:relative;border:3px solid var(--ink);overflow:hidden;container-type:inline-size;min-width:0;min-height:0;background:#fff}
+.pn>svg{position:absolute;inset:0;width:100%;height:100%}
+.pn.a{grid-column:2;grid-row:1/3}
+.bub{position:absolute;display:grid;place-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:50%;writing-mode:vertical-rl;font-weight:700;line-height:1.35;letter-spacing:.04em}
+.bub span{grid-area:1/1;white-space:pre}
+.bub .zh{visibility:hidden}.done .bub .zh{visibility:visible}.done .bub .ja{visibility:hidden}
+.orig .bub .zh{visibility:hidden}.orig .bub .ja{visibility:visible}
+.scan::after{content:"";position:absolute;inset:0;border:4px solid var(--act);animation:sc .5s ease-in-out infinite alternate}
+@keyframes sc{to{border-color:#8FC2FF}}
+.novel{padding:44px 48px 96px;font-family:"Noto Serif TC","Noto Serif JP","PMingLiU",serif;font-size:19px;line-height:2.1;aspect-ratio:1.72;overflow:hidden}
+.novel p{display:grid;max-width:34em;margin:0 0 12px}
+.novel p span{grid-area:1/1}
+.novel p.h{font-weight:700;font-size:26px;margin-bottom:20px}
+.novel .zh{visibility:hidden}.novel .done .zh{visibility:visible}.novel .done .ja{visibility:hidden}
+.novel.orig .done .zh{visibility:hidden}.novel.orig .done .ja{visibility:visible}
+[hidden]{display:none!important}
+.line{position:absolute;left:0;right:0;bottom:22px;width:min(460px,calc(100% - 32px));margin:0 auto;background:#29282D;color:#fff;border-radius:12px;padding:9px 10px 9px 16px;font-size:15px;line-height:1.5}
+.line div{display:flex;align-items:center;gap:12px;min-height:36px}
+.line span{flex:1}
+.line button{font-family:inherit;font-weight:700;font-size:14px;line-height:1.4;background:var(--act);color:#fff;border:0;border-radius:8px;min-height:36px;padding:0 14px;cursor:pointer}
+.line i{display:block;height:4px;margin:6px 6px 3px 0;background:#5B5A61;border-radius:2px;overflow:hidden}
+.line i::before{content:"";display:block;height:100%;width:var(--p,0%);background:#4DA3FF;transition:width .3s}
+.cap{font-size:15px;color:var(--sub);margin-top:14px}
+/* what it does: laid out like a comic page */
+.page{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:40px}
+.page article{background:var(--paper);border:2.5px solid var(--ink);padding:28px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.page p{color:var(--sub);font-size:16px}
+.page .vis{margin-top:auto;padding-top:18px}
+.s12{grid-column:span 12}.s7{grid-column:span 7}.s5{grid-column:span 5}.s4{grid-column:span 4}.s8{grid-column:span 8}
+.how4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;padding:0;counter-reset:n}
+.how4 li{font-size:15px;line-height:1.6}
+.how4 b{display:block;font-size:16px}
+.how4 .pn{aspect-ratio:1;margin-bottom:12px}
+.how4 .bub{inset:8% 14%;font-size:13.5cqw}
+.how4 .box{position:absolute;inset:15% 38%;border:4px solid var(--act)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 48px;align-items:start}
+.rows{list-style:none;padding:0;border-top:2px solid var(--ink);font-size:16px}
+.rows li{display:flex;gap:12px;justify-content:space-between;border-bottom:1px solid #B9B7BF;padding:8px 2px;line-height:1.6}
+.rows .ok{color:#1C6B2C;font-weight:700}.rows .now{color:var(--link);font-weight:700}.rows .wait{color:var(--sub)}
+.rows s{color:var(--sub)}
+/* steps */
+.steps{list-style:none;padding:0;margin-top:36px;border-top:2.5px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(0,2fr);gap:8px 24px;align-items:baseline;padding:24px 0;border-bottom:1px solid #B9B7BF}
+.steps .no{font-size:44px;font-weight:900;line-height:1}
+.steps p{color:var(--sub)}
+.steps+.btns{margin-top:32px;align-items:center}
+/* devices */
+.tabs{display:flex;flex-wrap:wrap;margin:32px 0 0;gap:0}
+.tabs button{font-family:inherit;font-weight:700;font-size:17px;line-height:1.4;color:var(--ink);background:none;border:2.5px solid var(--ink);margin-right:-2.5px;padding:0 24px;min-height:54px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.dev{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px 56px;background:var(--paper);border:2.5px solid var(--ink);margin-top:-2.5px;padding:44px}
+.dev ul{padding-left:1.2em;margin-top:18px;display:grid;gap:10px}
+.dev .vis{align-self:center;justify-self:center;width:100%}
+.phone{width:min(268px,100%);margin:0 auto;border:9px solid var(--ink);border-radius:38px;background:#F2F2F7;overflow:hidden;font-size:13px;line-height:1.5}
+.phone .dbar{padding:12px 12px 9px;border-bottom:1px solid #D4D4DA;background:#F9F9FB}
+.phone .adr{font-size:12.5px;padding:6px 10px}
+.phone .c{background:#fff;border:1px solid #DEDEE4;border-radius:12px;margin:9px 9px 0;padding:10px 12px}
+.phone .c b{display:block;font-size:15px}
+.phone .c em{display:block;font-style:normal;text-align:center;color:var(--link);background:#E5F0FD;border-radius:8px;font-weight:700;padding:5px;margin-top:7px}
+.phone .g{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
+.phone .nav{display:flex;align-items:center;justify-content:space-between;background:#F9F9FB;border-top:1px solid #D4D4DA;margin-top:9px;padding:8px 14px 14px;color:var(--link)}
+.phone .t{background:var(--act);color:#fff;border-radius:8px;padding:5px 15px;font-weight:700}
+.pc{border:2.5px solid var(--ink);font-size:13px;background:#F2F2F7}
+.pc .dbar{padding:8px 12px;gap:10px;border-bottom:1px solid #D4D4DA}
+.pc .dbar .i{width:17px;height:17px}.pc .adr{font-size:12px;padding:5px 10px}
+.pc .t{background:var(--act);color:#fff;border-radius:7px;padding:3px 12px;font-weight:700}
+.pc .g{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px}
+.pc .c{background:#fff;border:1px solid #DEDEE4;border-radius:10px;padding:10px 12px}
+.pc .c b{display:block;font-size:14px}
+.net{border:2.5px solid var(--ink);padding:20px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;text-align:center;font-size:15px;line-height:1.5;font-weight:700}
+.net span{border-top:3px dashed var(--act);padding-top:8px;color:var(--link)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px;margin-top:36px}
+.cols ol,.cols ul,.note ul{padding-left:1.3em;display:grid;gap:12px;margin-top:14px}
+.cols li::marker,.note li::marker{font-weight:700}
+.note{margin-top:44px;border-top:2.5px solid var(--ink);padding-top:22px}
+.scroll{overflow-x:auto;margin:32px 0 20px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:16px;line-height:1.7;border-top:2.5px solid var(--ink)}
+th,td{text-align:left;vertical-align:top;padding:16px 20px 16px 0;border-bottom:1px solid #B9B7BF}
+thead th{font-size:15px;color:var(--sub);font-weight:500}
+tbody th{width:24%}
+.faq{margin-top:32px;border-top:2.5px solid var(--ink)}
+.faq details{border-bottom:1px solid #B9B7BF}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;padding:18px 40px 18px 0;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:8px;top:26px;width:10px;height:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.faq details[open] summary::after{transform:rotate(225deg);top:32px}
+.faq details p{padding:0 40px 22px 0;color:var(--sub);max-width:46em}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 40px;margin:32px 0 28px}
+.three p{color:var(--sub);font-size:16px;margin-top:8px}
+footer{border-top:2px solid var(--ink);padding:28px 0;font-size:15px}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){
+ .open .txt,.two,.cols,.dev{grid-template-columns:minmax(0,1fr)}
+ .page article{grid-column:span 12}
+ .how4{grid-template-columns:1fr 1fr}.three{grid-template-columns:1fr}
+ .steps li{grid-template-columns:56px minmax(0,1fr)}.steps p{grid-column:2}.steps .no{font-size:34px;grid-row:1/3}
+}
+@media (max-width:640px){
+ body{font-size:16px}.w{padding:0 18px}.band{padding:60px 0}
+ .top .w{gap:14px;height:54px}.top .get{display:none}.top nav{gap:18px}
+ .open{padding:36px 0 56px;background:linear-gradient(var(--paper) 50%,var(--sora) 50%)}
+ .manga{aspect-ratio:.74;grid-template-columns:1fr 1fr;grid-template-rows:1.35fr 1fr;gap:8px;padding:8px}
+ .pn.a{grid-column:1/3;grid-row:1}
+ .stage{padding-bottom:74px}.line{bottom:8px}
+ .novel{aspect-ratio:auto;height:470px;padding:24px 20px 0;font-size:17px;line-height:1.95}
+ .demo .dbar>.i:nth-of-type(n+3),.demo .dbar .i:first-child+.i{display:none}
+ .page article{padding:22px 18px}.dev{padding:26px 18px}
+ .tabs button{flex:1 1 50%;padding:0 8px;margin:0 -2.5px -2.5px 0;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scan::after{animation:none}.line i::before{transition:none}}
 </style>
-<style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
 </head>
 <body>
-<div style="font-family: 'Noto Sans TC', system-ui, sans-serif; color: #15233A; background: #F4F8FC; min-height: 100vh">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="t1" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="1.25" fill="#1C1A1F"/></pattern>
+<pattern id="t2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="2.1" fill="#1C1A1F"/></pattern>
+<pattern id="t3" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="3" fill="#1C1A1F"/></pattern>
+</defs></svg>
+<header class="top"><div class="w">
+<a class="name" href="#top">輕漫翻</a>
+<nav aria-label="頁面導覽"><a href="#features">功能</a><a href="#start">安裝步驟</a><a href="#howto">使用方式</a><a href="#models">模型</a><a href="#notes">注意事項</a><a href="#faq">常見問題</a><a href="#feedback">回報問題</a><a href="#legal">聲明</a></nav>
+<a class="get" href="https://github.com/Andy1351/qingmanfan/releases/latest">下載</a>
+</div></header>
+<main id="top">
+<section class="open"><div class="w">
+<div class="txt">
+<h1>打開日文網站，<br>按「翻譯」，<br>讀中文。</h1>
+<div>
+<p>把日文小說和漫畫翻成繁體中文。翻譯在你自己的 Windows 電腦上進行，不用註冊帳號，內容不會上傳。手機連回電腦一起用。</p>
+<div class="btns"><a class="btn main" href="https://github.com/Andy1351/qingmanfan/releases/latest">下載最新版</a><a class="btn" href="#start">看安裝步驟</a></div>
+<p class="fine">免費。Windows 電腦版、Android App，iPhone 用網頁版。</p>
+</div>
+</div>
+<div class="kinds" role="tablist" aria-label="示範內容"><button role="tab" id="kM" aria-selected="true" aria-controls="mg">漫畫</button><button role="tab" id="kN" aria-selected="false" aria-controls="nv">小說</button></div>
+<div class="demo">
+<div class="dbar"><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6"/></svg><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></svg><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M16.6 7.6a7 7 0 1 0 .3 3.6M17.2 3.2l-.4 4.7-4.6-.6"/></svg><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M2.8 10L10 3.2l7.2 6.8M5 8.6v8.2h10V8.6"/></svg><span class="adr" id="dA">https://manga.example/ep/1</span><button class="go" id="dG" type="button">翻譯</button><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 4h4v13H3zM7.4 4h4v13h-4zM12.6 4.9l2.8-.8L18 16.2l-2.8.7z"/></svg><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M2.4 10a7.6 7.6 0 1 0 15.2 0a7.6 7.6 0 1 0 -15.2 0M6.4 10h.01M10 10h.01M13.6 10h.01"/></svg></div>
+<div class="stage"><div class="manga" id="mg" role="img" aria-label="示範漫畫：下雨的夜裡，撐傘的女孩遇到紙箱裡的貓">
+<div class="pn a"><svg viewBox="0 0 640 660" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<rect width="640" height="660" fill="#fff"/><rect width="640" height="430" fill="url(#t2)"/><rect width="640" height="170" fill="url(#t3)"/>
+<circle cx="452" cy="196" r="118" fill="#fff" opacity=".55"/><circle cx="452" cy="196" r="72" fill="#fff"/>
+<path d="M0 118h92v-34h70v52h44v320H0z" fill="#1C1A1F"/><path d="M19 145h17v15h-17zM49 145h17v15h-17zM109 145h17v15h-17zM169 145h17v15h-17zM19 179h17v15h-17zM79 179h17v15h-17zM139 179h17v15h-17zM169 179h17v15h-17zM79 213h17v15h-17zM109 213h17v15h-17zM49 247h17v15h-17zM109 247h17v15h-17zM169 247h17v15h-17zM19 282h17v15h-17zM49 282h17v15h-17zM79 282h17v15h-17zM139 282h17v15h-17zM49 316h17v15h-17zM109 316h17v15h-17zM139 316h17v15h-17zM169 316h17v15h-17zM79 350h17v15h-17zM169 350h17v15h-17z" fill="#fff"/>
+<path d="M516 60h124v400H516z" fill="#1C1A1F"/><path d="M588 92h15v15h-15zM614 126h15v15h-15zM562 159h15v15h-15zM536 192h15v15h-15zM588 192h15v15h-15zM614 226h15v15h-15zM536 326h15v15h-15zM562 359h15v15h-15z" fill="#fff"/>
+<path d="M206 250h84v-30h64v236H206z" fill="#fff" stroke="#1C1A1F" stroke-width="4"/><path d="M206 250h84v-30h64v236H206z" fill="url(#t1)"/>
+<path d="M226 286h40v34h-40zM300 258h34v34h-34zM300 318h34v34h-34z" fill="#fff" stroke="#1C1A1F" stroke-width="3"/>
+<path d="M0 40Q320 128 640 22M0 70Q320 152 640 52" stroke="#1C1A1F" stroke-width="3" fill="none"/>
+<path d="M452 660V206M452 214q0-34-34-34h-24" stroke="#1C1A1F" stroke-width="11" fill="none"/><path d="M362 172h50l10 22h-70z" fill="#1C1A1F"/><path d="M356 194h62l0 8h-62z" fill="#fff" stroke="#1C1A1F" stroke-width="3"/>
+<path d="M0 448H640V660H0z" fill="#fff"/><path d="M0 448H640" stroke="#1C1A1F" stroke-width="5"/>
+<path d="M0 470h640v26H0z" fill="url(#t1)"/><path d="M60 560h170M390 590h210M20 630h120" stroke="#1C1A1F" stroke-width="3"/>
+<ellipse cx="300" cy="616" rx="190" ry="27" fill="url(#t2)"/><ellipse cx="300" cy="616" rx="190" ry="27" fill="none" stroke="#1C1A1F" stroke-width="3"/>
+<ellipse cx="452" cy="640" rx="60" ry="11" fill="#fff" stroke="#1C1A1F" stroke-width="3"/>
+<g stroke="#1C1A1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M268 548l-3 58h32l2-56zM306 550l3 56h32l-5-58z" fill="#1C1A1F"/>
+<path d="M252 412q-24 74-32 144q82 24 164 0q-8-70-32-144z" fill="#fff"/><path d="M302 420v146M262 470q-12 44-16 88M344 470q12 44 16 88" fill="none" stroke-width="3"/>
+<path d="M252 412q-34 26-44 88l22 8q8-44 28-62z" fill="#fff"/><path d="M352 412q22 6 26 40l-24 14z" fill="#fff"/>
+<path d="M246 372q0-74 56-74t56 74q2 34 8 58q-32 14-64 14t-64-14q6-24 8-58z" fill="#1C1A1F"/><path d="M276 318q-14 18-14 48M296 312q-6 12-7 30" stroke="#fff" stroke-width="4" fill="none"/>
+<path d="M364 458V244" stroke-width="7" fill="none"/>
+</g>
+<path d="M96 296q10-150 208-166q208 14 224 166q-28-24-56-24t-56 24q-28-26-56-26t-56 26q-28-26-52-26t-52 26q-28-26-52-26t-52 26z" fill="#1C1A1F"/>
+<path d="M304 130v-20" stroke="#1C1A1F" stroke-width="8" stroke-linecap="round"/><path d="M304 132q-76 40-104 164M304 132q-14 60-0 164M304 132q88 40 112 164" stroke="#fff" stroke-width="3" fill="none"/>
+<path d="M126 262q24-86 110-112" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M-4 175l-9 40M64 -30l-17 76M73 66l-12 53M607 -19l-13 57M376 391l-17 79M602 82l-12 55M238 391l-19 87M89 30l-10 44M148 187l-14 65M169 -58l-12 55M246 229l-19 87M477 203l-15 67M467 -32l-18 84M542 386l-17 78M263 143l-8 36M437 -28l-7 34M130 23l-11 50M18 -60l-9 39M53 125l-7 32M610 253l-9 39M162 117l-11 52M68 373l-20 90M316 187l-8 35M54 115l-10 46M577 22l-7 31M665 209l-9 39M371 -46l-14 62M685 380l-16 72M168 127l-9 40M536 212l-17 77M217 54l-17 79M689 375l-17 78M569 317l-10 44M353 121l-7 32M0 83l-10 46M479 428l-13 57M655 444l-19 87M243 52l-10 44M122 44l-15 67M628 369l-13 59M450 348l-8 35M456 404l-17 77M520 184l-9 41M548 110l-17 78M680 142l-12 54M662 310l-9 40M71 17l-19 84M561 15l-18 80M686 275l-11 51M375 7l-7 31M679 271l-14 62M652 161l-18 82M575 48l-10 45M191 63l-14 65M167 154l-8 38M635 120l-13 57M400 401l-12 55M641 196l-14 62M357 -50l-12 56M112 -58l-17 78M104 181l-16 74M381 106l-13 61M380 340l-8 36M383 67l-10 47M536 199l-14 64M527 405l-12 57M421 198l-13 61M479 171l-14 62M324 420l-16 72M611 421l-10 46" stroke="#fff" stroke-width="2" opacity="0.95" fill="none" stroke-linecap="round"/><path d="M383 619l-14 63M79 28l-10 44M32 113l-6 27M462 504l-14 65M91 456l-12 54M83 576l-15 69M138 626l-9 42M331 653l-14 62M96 251l-10 48M224 81l-9 39M500 -46l-11 49M297 -47l-9 39M429 309l-6 27M689 508l-15 69M55 131l-6 26M541 135l-7 30M284 596l-14 62M166 48l-15 66M391 444l-6 28M21 436l-10 44M32 616l-12 53M557 0l-14 63M28 561l-10 45M224 338l-15 67M173 33l-11 48M152 19l-7 31M16 85l-8 38M200 487l-8 37M340 68l-9 40M-7 120l-5 25M508 337l-7 33M322 613l-6 29M570 251l-10 47M581 223l-10 47M475 647l-9 40M579 449l-12 53M271 190l-6 27M73 -9l-13 58M164 58l-6 28M586 567l-12 55M183 114l-8 37M311 53l-10 45M170 632l-15 69M374 116l-15 68M203 197l-5 24M255 282l-10 47M125 303l-5 24M170 5l-9 42M10 -44l-8 38M148 362l-11 48M520 413l-13 57M613 220l-9 39M689 48l-13 57M443 -28l-14 62M622 392l-13 58M565 40l-11 48M343 541l-13 61M575 361l-14 65M472 439l-8 35M2 36l-9 41" stroke="#1C1A1F" stroke-width="2" opacity="0.75" fill="none" stroke-linecap="round"/>
+<path d="M210 604l-8-14M390 606l9-13M150 622l-9-10M452 634l-7-12M462 634l8-12" stroke="#1C1A1F" stroke-width="3" stroke-linecap="round"/>
+</svg><div class="bub" style="right:4%;top:4%;width:28%;height:42%;font-size:4.9cqw"><span class="ja" lang="ja">雨、
+ぜんぜん
+やまないな</span><span class="zh">雨怎麼
+一直
+不停啊</span></div></div>
+<div class="pn b"><svg viewBox="0 0 520 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<rect width="520" height="330" fill="#fff"/><rect width="520" height="330" fill="url(#t1)"/><path d="M0 0h520v64H0z" fill="#1C1A1F"/><path d="M0 64h520v14H0z" fill="#fff" stroke="#1C1A1F" stroke-width="4"/>
+<path d="M43 266l-11 50M357 184l-12 55M274 -59l-13 61M429 136l-11 49M376 -34l-13 58M131 -31l-8 36M418 20l-13 58M565 133l-9 42M267 207l-13 59M350 191l-6 28M68 39l-13 58M163 161l-5 25M16 45l-12 55M395 204l-8 37M290 121l-10 45M51 289l-7 33M567 305l-5 25M255 260l-15 69M250 45l-7 34M547 22l-11 51M65 144l-15 68M60 260l-10 47M512 214l-8 35M519 130l-6 25M-18 132l-10 45M161 -5l-9 40M170 268l-5 24M430 267l-6 30M536 218l-14 65M154 85l-9 42M579 170l-9 41M237 47l-6 26M41 266l-8 37M541 37l-8 36" stroke="#fff" stroke-width="3" opacity="1" fill="none" stroke-linecap="round"/>
+<g stroke="#1C1A1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M196 226l-16-92q2-8 12-3l46 32q38-10 76 0l46-32q10-5 12 3l-16 92q-4 62-80 62t-80-62z" fill="#fff"/>
+<path d="M196 158l6 34 24-18zM358 158l-6 34-24-18z" fill="#1C1A1F"/>
+<path d="M262 166l3 20M277 163v24M292 166l-3 20" stroke-width="6" fill="none"/>
+<ellipse cx="240" cy="216" rx="17" ry="20" fill="#1C1A1F"/><ellipse cx="314" cy="216" rx="17" ry="20" fill="#1C1A1F"/>
+<path d="M270 240h14l-7 8z" fill="#1C1A1F"/><path d="M277 248q-4 12-16 10M277 248q4 12 16 10" fill="none" stroke-width="4"/>
+<path d="M208 236l-44-8M208 248l-42 6M346 236l44-8M346 248l42 6" fill="none" stroke-width="3.5"/>
+<path d="M112 268h330l-22 74H134z" fill="#fff"/><path d="M112 268h330l-22 74H134z" fill="url(#t1)" stroke="none"/><path d="M112 268l-40-26 30-14 56 40M442 268l42-28-32-12-52 40" fill="#fff"/>
+<path d="M112 268h330" fill="none"/>
+</g>
+<circle cx="246" cy="208" r="6" fill="#fff"/><circle cx="320" cy="208" r="6" fill="#fff"/><circle cx="235" cy="226" r="3" fill="#fff"/><circle cx="309" cy="226" r="3" fill="#fff"/>
+<path d="M172 188q-7 12 0 17q7-5 0-17zM392 150q-7 12 0 17q7-5 0-17z" fill="#fff" stroke="#1C1A1F" stroke-width="3"/>
+</svg><div class="bub" style="right:3%;top:6%;width:21%;height:46%;font-size:7.4cqw"><span class="ja" lang="ja">にゃあ</span><span class="zh">喵～</span></div></div>
+<div class="pn c"><svg viewBox="0 0 520 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<rect width="520" height="330" fill="#fff"/><path d="M518 190L950 185L950 196zM560 214L947 242L944 260zM559 229L941 277L936 297zM542 244L927 326L925 333zM518 258L909 371L901 387zM501 269L885 417L881 423zM481 282L854 462L845 474zM483 294L836 485L823 499zM463 311L784 537L770 549zM469 328L760 557L749 566zM438 323L720 587L711 593zM426 351L650 628L640 633zM421 382L601 651L587 657zM390 349L573 662L564 665zM367 351L512 681L501 685zM357 378L465 693L442 697zM328 374L385 706L370 707zM310 374L335 709L321 710zM296 369L301 710L275 710zM273 379L237 708L218 706zM246 360L148 696L135 693zM232 367L116 689L101 685zM192 378L39 666L18 658zM207 339L18 658L-1 651zM165 345L-63 621L-78 613zM162 338L-80 612L-100 600zM117 337L-149 566L-167 552zM142 304L-179 541L-187 535zM98 307L-219 503L-234 487zM87 289L-257 458L-268 443zM83 274L-283 420L-287 414zM92 249L-308 374L-316 355zM82 236L-327 328L-329 320zM59 228L-336 298L-340 282zM91 209L-345 256L-347 242zM69 189L-350 192L-350 183zM94 174L-348 146L-346 135zM38 152L-341 106L-338 91zM74 136L-324 45L-321 36zM49 118L-315 22L-308 7zM112 120L-292 -24L-285 -36zM102 93L-258 -77L-251 -86zM88 64L-226 -116L-218 -124zM125 74L-206 -136L-196 -146zM151 62L-152 -184L-136 -196zM154 40L-102 -218L-93 -224zM181 37L-52 -247L-33 -257zM193 36L-27 -260L-8 -268zM193 -4L30 -283L45 -288zM228 24L80 -299L95 -303zM243 -18L157 -317L167 -319zM269 16L196 -323L221 -326zM286 23L252 -329L261 -329zM310 -20L313 -330L337 -329zM340 -23L384 -326L408 -323zM346 20L426 -320L450 -316zM367 32L501 -305L519 -299zM389 21L545 -292L557 -287zM394 43L591 -275L602 -270zM445 11L649 -249L657 -244zM441 56L714 -211L725 -204zM482 44L753 -183L764 -174zM473 62L773 -167L783 -158zM480 91L831 -110L839 -100zM481 108L862 -71L869 -61zM531 105L889 -30L893 -24zM495 127L897 -15L906 3zM543 133L920 35L927 54zM519 156L936 82L941 102zM522 175L947 139L949 155z" fill="#1C1A1F"/>
+<path d="M40 120Q110-70 310-70T590 120q-30-24-62-18t-54 26q-24-28-60-28t-58 28q-26-28-60-28t-58 28q-24-26-56-26t-54 26q-24-20-88-8z" fill="#1C1A1F"/>
+<path d="M310-70Q180 10 184 126M310-70v198M310-70Q440 10 418 128" stroke="#fff" stroke-width="3" fill="none"/>
+<g stroke="#1C1A1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M188 340q6-46 74-54h76q68 8 74 54z" fill="#fff"/><path d="M262 286l38 28 38-28" fill="none"/>
+<path d="M210 186q-4-84 90-86t90 86q2 62 12 100q-36 12-54-8h-96q-18 20-54 8q10-38 12-100z" fill="#1C1A1F"/>
+<path d="M234 190q0 86 66 104q66-18 66-104q-20-6-30-40q-34 34-102 40z" fill="#fff"/>
+<path d="M250 214q14-14 28 0M322 214q14-14 28 0" fill="none" stroke-width="6"/><path d="M284 250q16 16 32 0" fill="none"/>
+</g>
+<path d="M248 236l8-8M258 238l8-8M334 238l8-8M344 236l8-8" stroke="#1C1A1F" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M232 146q14-22 40-26" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M170 47l-4 20M433 297l-9 39M546 -51l-6 27M265 313l-11 49M212 38l-7 33M276 302l-6 25M462 228l-10 45M444 177l-7 30M172 81l-10 43M27 17l-9 43M128 -35l-5 21M312 67l-11 49M510 325l-6 28M30 -22l-8 35M406 114l-6 27M230 182l-9 40" stroke="#1C1A1F" stroke-width="2" opacity="0.7" fill="none" stroke-linecap="round"/>
+</svg><div class="bub" style="left:2.5%;top:6%;width:29%;height:74%;font-size:6.6cqw"><span class="ja" lang="ja">…うちに
+来る？</span><span class="zh">…要不要
+來我家？</span></div></div>
+</div><div class="novel" id="nv" hidden><p class=h><span class="ja" lang="ja">第一話　雨のあと</span><span class="zh">第一話　雨停之後</span></p><p><span class="ja" lang="ja">雨は夜になってもやまなかった。</span><span class="zh">到了晚上，雨還是沒有停。</span></p><p><span class="ja" lang="ja">駅前の軒下で、小さな箱がかすかに動いた。澪は傘を傾けて、そっと中をのぞき込んだ。</span><span class="zh">車站前的屋簷下，有個小箱子輕輕動了一下。澪把傘斜過去，悄悄往裡面看。</span></p><p><span class="ja" lang="ja">「……ひとりなの？」</span><span class="zh">「……你自己一個嗎？」</span></p><p><span class="ja" lang="ja">返事のかわりに、濡れた子猫が短く鳴いた。</span><span class="zh">濕漉漉的小貓短短叫了一聲，算是回答。</span></p><p><span class="ja" lang="ja">「うちに来る？」と澪は笑った。</span><span class="zh">「要來我家嗎？」澪笑著說。</span></p></div>
+<div class="line" id="dL" role="status" hidden><div><span id="dT"></span><button id="dO" type="button" hidden>原圖</button></div><i id="dB"></i></div>
+</div></div>
+<p class="cap">示範畫面，圖和譯文是事先做好的。實際速度依顯示卡而定。</p>
+</div></section>
 
-<header style="background: #E3EEFA; padding: 0 24px">
-<div style="max-width: 1120px; margin: 0 auto; padding: 24px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
-<div style="display: flex; align-items: center; gap: 12px">
-<div style="width: 44px; height: 44px; border-radius: 12px; background: #2F6FD0; color: #FFFFFF; font-weight: 900; font-size: 17px; display: flex; align-items: center; justify-content: center">輕漫</div>
-<span style="font-size: 22px; font-weight: 700">輕漫翻</span>
-</div>
-<nav aria-label="頁面導覽" style="display: flex; gap: 18px; font-size: 15px; flex-wrap: wrap">
-<a href="#features" style="text-decoration: none">功能</a>
-<a href="#start" style="text-decoration: none">開始使用</a>
-<a href="#howto" style="text-decoration: none">使用方式</a>
-<a href="#backup" style="text-decoration: none">備份與還原</a>
-<a href="#models" style="text-decoration: none">使用的模型</a>
-<a href="#notes" style="text-decoration: none">注意事項</a>
-<a href="#faq" style="text-decoration: none">常見問題</a>
-<a href="#feedback" style="text-decoration: none">回饋問題</a>
-<a href="#legal" style="text-decoration: none">聲明</a>
-</nav>
-</div>
-<div style="max-width: 1120px; margin: 0 auto; padding: 64px 0 80px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start">
-<p style="margin: 0; font-size: 15px; font-weight: 500; color: #2F6FD0; letter-spacing: 0.06em">日文小說・漫畫 → 繁體中文</p>
-<h1 style="margin: 0; font-size: clamp(34px, 6vw, 58px); line-height: 1.2; font-weight: 900; max-width: 840px">在自己的電腦上，把日文小說和漫畫翻成中文</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.8; color: #3B4B63; max-width: 720px">輕漫翻是免費的個人作品。翻譯模型在你自己的 Windows 電腦上執行，不需要 API 金鑰，也不用註冊帳號，翻譯內容不會送到網路上的翻譯服務。打開小說、漫畫網站，按一下就整頁翻譯；漫畫圖片裡的日文直接換成中文。手機連回家裡的電腦一起用。</p>
-<div style="display: flex; gap: 12px; flex-wrap: wrap">
-<a class="btn" href="https://github.com/Andy1351/qingmanfan/releases/latest" style="text-decoration: none; background: #2F6FD0; color: #FFFFFF; font-weight: 700; font-size: 17px; padding: 14px 26px; border-radius: 12px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">下載最新版</a>
-<a class="ghost" href="#start" style="text-decoration: none; color: #1E5FB4; font-weight: 500; font-size: 17px; padding: 14px 22px; border-radius: 12px; border: 1px solid #9EC2EC; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">看安裝步驟</a>
-</div>
-<p style="margin: 0; font-size: 14px; color: #4A5A70">Windows 10／11 電腦版・Android App・iPhone 用網頁版</p>
-</div>
-</header>
+<section class="band sora" id="features"><div class="w">
+<h2>它會做的事</h2>
+<div class="page">
+<article class="s12"><h3>漫畫：圖片裡的日文換成中文</h3>
+<ol class="how4 vis"><li><div class="pn" aria-hidden="true"><svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#fff"/><rect width="200" height="200" fill="url(#t1)"/></svg><div class="bub"><span lang="ja">おかえり</span></div><div class="box"></div></div><b>1　找文字</b></li><li><div class="pn" aria-hidden="true"><svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#fff"/><rect width="200" height="200" fill="url(#t1)"/></svg><div class="bub"><span lang="ja">おかえり</span></div></div><b>2　讀日文</b></li><li><div class="pn" aria-hidden="true"><svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#fff"/><rect width="200" height="200" fill="url(#t1)"/></svg><div class="bub"></div></div><b>3　擦掉原文</b></li><li><div class="pn" aria-hidden="true"><svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#fff"/><rect width="200" height="200" fill="url(#t1)"/></svg><div class="bub"><span>歡迎回家</span></div></div><b>4　排中文</b></li></ol></article>
+<article class="s5"><h3>小說：就地換成中文</h3><p>網站版面不變，字型、大小、行距可以調整，也能切回原文對照。</p></article>
+<article class="s7"><h3>連續翻譯</h3><p>一次翻好幾章或好幾話，自動換下一話並存起來。</p>
+<ul class="rows vis"><li><span>第 1 話</span><span class="ok">已存進書庫</span></li><li><span>第 2 話</span><span class="now">翻譯中，第 9／22 頁</span></li><li><span>第 3 話</span><span class="wait">等待中</span></li></ul></article>
+<article class="s7"><h3>人名表</h3><p>每部作品的人名用同一個譯名，可以自己修改。</p>
+<ul class="rows vis"><li><span lang="ja">ミオ</span><span><s>美央</s>　<s>米歐</s>　美緒</span></li></ul></article>
+<article class="s5"><h3>離線書庫</h3><p>翻好的章節存在裝置裡，沒有網路也能讀。</p></article>
+<article class="s12"><h3>匯入檔案</h3><p>也能翻譯自己的小說（TXT、EPUB、PDF）、漫畫（ZIP、CBZ、RAR、PDF、圖片）和遊戲文字（RPG Maker MV／MZ、Ren'Py）。</p></article>
+</div></div></section>
 
-<section id="features" style="padding: 72px 24px">
-<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-size: 32px; font-weight: 900">主要功能</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #3B4B63">每一項是做什麼、什麼時候用得到。</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
-
-<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-<div style="width: 40px; height: 40px; border-radius: 10px; background: #E3EEFA; color: #2F6FD0; display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v11H3zM8 20h8M12 16v4"></path></svg>
-</div>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700">電腦版閱讀器</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">像一般瀏覽器一樣打開日本的小說、漫畫網站。小說按「小說整頁翻譯」，網頁上的日文就地換成中文；漫畫按「漫畫整頁翻譯」或「螢幕翻譯」。</p>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-<div style="width: 40px; height: 40px; border-radius: 10px; background: #E3EEFA; color: #2F6FD0; display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4"></path></svg>
-</div>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700">漫畫圖片翻譯</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">找出圖片裡的對話框和文字、讀出日文、擦掉原文，再把中文排回去。直書、橫書跟著原圖，也可以在設定改成固定直排或橫排。</p>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-<div style="width: 40px; height: 40px; border-radius: 10px; background: #E3EEFA; color: #2F6FD0; display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l10 8-10 8zM19 5v14"></path></svg>
-</div>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700">連續翻譯</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">小說從這一章起連續翻 3～20 章；漫畫可以自動往下捲、自動翻頁，一話翻完自己進下一話。翻好的都存進離線書庫。</p>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-<div style="width: 40px; height: 40px; border-radius: 10px; background: #E3EEFA; color: #2F6FD0; display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-8 0v2M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6"></path></svg>
-</div>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700">每部作品的人名表</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">翻完會自動找出新的人名記進這部作品的人名表，之後各章用同一個譯名；同一個名字翻成好幾種寫法時，會改成人名表的寫法。人名表可以自己修改。</p>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-<div style="width: 40px; height: 40px; border-radius: 10px; background: #E3EEFA; color: #2F6FD0; display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"></path></svg>
-</div>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700">離線書庫</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">翻好的章節照「網站、作品、第幾話」排好存在裝置裡。出門、沒網路、家裡電腦關機時一樣可以讀。手機 App 和網頁版的書庫可以備份到電腦，重新安裝後再還原。</p>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-<div style="width: 40px; height: 40px; border-radius: 10px; background: #E3EEFA; color: #2F6FD0; display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10v20H7zM11 18h2"></path></svg>
-</div>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700">Android App</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">掃電腦上的連線 QR 碼就連好，連回家裡的電腦翻譯小說和漫畫。小說也可以下載手機上的模型，不連電腦自己翻。</p>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-<div style="width: 40px; height: 40px; border-radius: 10px; background: #E3EEFA; color: #2F6FD0; display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg>
-</div>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700">iPhone 網頁版</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">用 Safari 打開電腦顯示的網址，可以加入主畫面。可以遙控電腦上的瀏覽器開網站翻譯，也可以用書籤在 Safari 裡直接把小說網頁翻成中文。</p>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-<div style="width: 40px; height: 40px; border-radius: 10px; background: #E3EEFA; color: #2F6FD0; display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6"></path></svg>
-</div>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700">程式內更新</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">有新版時電腦版和手機 App 會提醒，按一下就下載並安裝；你的書庫、人名表和設定都會保留。</p>
-</div>
-
-</div>
-</div>
-</section>
-
-<section id="start" style="padding: 72px 24px; background: #FFFFFF; border-top: 1px solid #DCE6F2; border-bottom: 1px solid #DCE6F2">
-<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-size: 32px; font-weight: 900">開始使用</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #3B4B63">不管最後用電腦、Android 還是 iPhone 看，都要先在一台 Windows 電腦上裝好電腦版：翻譯是在電腦上做的。</p>
-</div>
-<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px">
-
-<li style="display: flex; gap: 16px; align-items: flex-start; background: #F8FBFE; border: 1px solid #DCE6F2; border-radius: 14px; padding: 22px">
-<span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2F6FD0; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700">下載安裝程式</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">到 GitHub 下載頁，下載「輕漫翻 電腦版 安裝程式」（QingManFan-PC-Setup-版本.exe）。Windows 若跳出 SmartScreen 警告，按「其他資訊 → 仍要執行」。</p>
-</div>
-</li>
-
-<li style="display: flex; gap: 16px; align-items: flex-start; background: #F8FBFE; border: 1px solid #DCE6F2; border-radius: 14px; padding: 22px">
-<span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2F6FD0; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700">安裝</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">雙擊安裝程式，閱讀安裝內容與聲明，選安裝資料夾（可以選空間大的磁碟）。缺 Python、Ollama 等會列出來，勾選同意才下載。安裝程式會依顯示卡選擇要裝的套件，下載約 2～5 GB，需要 10～60 分鐘，只做一次。</p>
-</div>
-</li>
-
-<li style="display: flex; gap: 16px; align-items: flex-start; background: #F8FBFE; border: 1px solid #DCE6F2; border-radius: 14px; padding: 22px">
-<span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2F6FD0; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700">下載翻譯模型</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">雙擊桌面的「輕漫翻」，在「伺服器」頁選 Sakura（或 Qwen3），按「下載／更新這個模型」。選 Sakura 會一起下載 Qwen3 用來找人名。</p>
-</div>
-</li>
-
-<li style="display: flex; gap: 16px; align-items: flex-start; background: #F8FBFE; border: 1px solid #DCE6F2; border-radius: 14px; padding: 22px">
-<span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2F6FD0; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">4</span>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700">啟動伺服器</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">按「▶ 啟動伺服器」，等到出現「可以開啟網頁了」。也可以勾選「開啟時自動啟動伺服器」。</p>
-</div>
-</li>
-
-<li style="display: flex; gap: 16px; align-items: flex-start; background: #F8FBFE; border: 1px solid #DCE6F2; border-radius: 14px; padding: 22px">
-<span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2F6FD0; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">5</span>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700">在電腦上看</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">按「開啟閱讀器」，在網址列打開小說或漫畫網站的章節，按整頁翻譯。</p>
-</div>
-</li>
-
-<li style="display: flex; gap: 16px; align-items: flex-start; background: #F8FBFE; border: 1px solid #DCE6F2; border-radius: 14px; padding: 22px">
-<span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2F6FD0; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center">6</span>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 700">在手機上看</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">按「連線 QR…」。Android App 在「設定 → 掃描 QR 碼連線」掃描；iPhone 用 Safari 打開畫面上的網址，再「分享 → 加入主畫面」。</p>
-</div>
-</li>
-
+<section class="band" id="start"><div class="w">
+<h2>安裝步驟</h2>
+<p class="sub" style="margin-top:12px">手機翻漫畫也要連到電腦，所以先裝電腦版。</p>
+<ol class="steps">
+<li><span class="no">1</span><h3>下載並安裝</h3><p>從 GitHub 下載安裝程式，雙擊執行。缺少的元件會列出來，勾選後自動下載，約 10～60 分鐘。</p></li>
+<li><span class="no">2</span><h3>下載翻譯模型</h3><p>打開輕漫翻，在「伺服器」頁選 Sakura，按「下載／更新這個模型」。</p></li>
+<li><span class="no">3</span><h3>啟動，開始看</h3><p>按「▶ 啟動伺服器」，再按「開啟閱讀器」，打開網站的章節後按「翻譯」。</p></li>
+<li><span class="no">4</span><h3>手機連線</h3><p>按「連線 QR…」，用 Android App 掃描；iPhone 用 Safari 打開畫面上的網址。</p></li>
 </ol>
-<div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
-<a class="btn" href="https://github.com/Andy1351/qingmanfan/releases/latest" style="text-decoration: none; background: #2F6FD0; color: #FFFFFF; font-weight: 700; font-size: 16px; padding: 12px 22px; border-radius: 12px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">前往下載頁</a>
-<span style="font-size: 14px; color: #4A5A70">電腦版下載「QingManFan-PC-Setup-版本.exe」；已經裝好的人在程式裡按「檢查更新」。</span>
-</div>
-</div>
-</section>
+<div class="btns"><a class="btn main" href="https://github.com/Andy1351/qingmanfan/releases/latest">前往下載頁</a><span class="sub">已經裝好的人在程式裡按「檢查更新」。</span></div>
+</div></section>
 
-<section id="howto" style="padding: 72px 24px">
-<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
-<h2 style="margin: 0; font-size: 32px; font-weight: 900">使用方式</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 20px">
+<section class="band sora" id="howto"><div class="w">
+<h2>使用方式</h2>
+<div class="tabs" role="tablist" aria-label="裝置"><button role="tab" data-d="d1" aria-selected="true">電腦閱讀器</button><button role="tab" data-d="d2" aria-selected="false">Android App</button><button role="tab" data-d="d3" aria-selected="false">iPhone 網頁版</button><button role="tab" data-d="d4" aria-selected="false">出門在外</button></div>
+<div class="dev" id="d1"><div><h3>電腦閱讀器</h3><p>像一般瀏覽器，上面多了「翻譯」和離線書庫。</p>
+<ul><li>小說頁翻文字，漫畫頁翻圖片</li><li>連續翻譯、人名表、設定在「⋯」</li></ul></div>
+<div class="vis" aria-hidden="true"><div class="pc"><div class="dbar"><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6"/></svg><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></svg><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M2.8 10L10 3.2l7.2 6.8M5 8.6v8.2h10V8.6"/></svg><span class="adr">搜尋或輸入網址</span><span class="t">翻譯</span><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 4h4v13H3zM7.4 4h4v13h-4zM12.6 4.9l2.8-.8L18 16.2l-2.8.7z"/></svg><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M2.4 10a7.6 7.6 0 1 0 15.2 0a7.6 7.6 0 1 0 -15.2 0M6.4 10h.01M10 10h.01M13.6 10h.01"/></svg></div><div class="g"><div class="c"><b>小說網站</b>小説家になろう、カクヨム</div><div class="c"><b>漫畫網站</b>ジャンプ＋、コミックDAYS</div><div class="c"><b>離線書庫</b>24 話</div><div class="c"><b>我的書籤</b>6 個</div></div></div></div></div>
+<div class="dev" id="d2"><div><h3>Android App</h3><p>第一次打開時掃描電腦上的 QR 碼連線。</p>
+<ul><li>首頁有常用的小說、漫畫網站</li><li>也可以下載手機模型，不連電腦翻小說</li></ul></div>
+<div class="vis" aria-hidden="true"><div class="phone"><div class="dbar"><span class="adr">搜尋或輸入網址</span><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M16.6 7.6a7 7 0 1 0 .3 3.6M17.2 3.2l-.4 4.7-4.6-.6"/></svg></div><div class="c"><b>電腦連線</b>已連線，可以翻譯</div><div class="c"><b>離線書庫</b>有 24 話，沒有網路也能看<em>開啟書庫</em></div><div class="c"><b>網站</b><div class="g"><em>小說網站</em><em>漫畫網站</em></div></div><div class="c"><b>匯入檔案</b>小說、漫畫檔案或遊戲文字</div><div class="nav"><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6"/></svg><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></svg><span class="t">翻譯</span><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 4h4v13H3zM7.4 4h4v13h-4zM12.6 4.9l2.8-.8L18 16.2l-2.8.7z"/></svg><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M2.8 10L10 3.2l7.2 6.8M5 8.6v8.2h10V8.6"/></svg><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M2.4 10a7.6 7.6 0 1 0 15.2 0a7.6 7.6 0 1 0 -15.2 0M6.4 10h.01M10 10h.01M13.6 10h.01"/></svg></div></div></div></div>
+<div class="dev" id="d3"><div><h3>iPhone 網頁版</h3><p>用 Safari 打開電腦顯示的網址，再加入主畫面。</p>
+<ul><li>網站由電腦打開，操作和手機 App 相同</li><li>存進離線書庫的章節，電腦關機也能讀</li></ul></div>
+<div class="vis" aria-hidden="true"><div class="phone"><div class="dbar"><span class="adr">搜尋或輸入網址</span><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M16.6 7.6a7 7 0 1 0 .3 3.6M17.2 3.2l-.4 4.7-4.6-.6"/></svg></div><div class="c"><b>書庫</b><div class="g"><em>離線書庫</em><em>匯入檔案</em></div></div><div class="c"><b>第 1 話　雨停之後</b>128 段</div><div class="c"><b>第 2 話　紙箱裡的客人</b>143 段</div><div class="c"><b>第 3 話　澪的新室友</b>117 段</div><div class="c"><b>備份到電腦</b>上次備份：今天 21:40</div><div class="nav"><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6"/></svg><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></svg><span class="t">翻譯</span><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 4h4v13H3zM7.4 4h4v13h-4zM12.6 4.9l2.8-.8L18 16.2l-2.8.7z"/></svg><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M2.8 10L10 3.2l7.2 6.8M5 8.6v8.2h10V8.6"/></svg><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M2.4 10a7.6 7.6 0 1 0 15.2 0a7.6 7.6 0 1 0 -15.2 0M6.4 10h.01M10 10h.01M13.6 10h.01"/></svg></div></div></div></div>
+<div class="dev" id="d4"><div><h3>出門在外</h3><p>手機和電腦都裝 Tailscale，登入同一個帳號，就能連回家裡的電腦。</p>
+<ul><li>電腦要開機，伺服器要在執行</li><li>也可以先存進離線書庫，出門直接讀</li></ul></div>
+<div class="vis" aria-hidden="true"><div class="net"><div>手機<br>在外面</div><span>Tailscale</span><div>電腦<br>在家裡</div></div></div></div>
+</div></section>
 
-<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-size: 21px; font-weight: 700">電腦閱讀器</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">桌面「輕漫翻」→「開啟閱讀器」。上排是網址列和書籤，第二排是常用網站、人名表、離線書庫。</p>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
+<section class="band" id="models"><div class="w">
+<h2>使用的模型</h2>
+<p class="sub" style="margin-top:12px">程式會依電腦的記憶體和顯示卡，列出可以用的大小。模型檔另外下載，權利屬於各自的作者。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="模型表"><table><thead><tr><th scope="col">模型</th><th scope="col">用途</th><th scope="col">授權</th></tr></thead><tbody><tr><th scope="row">Sakura</th><td>翻譯（7B 約 4.3 GB，建議 8 GB 顯示卡）</td><td>CC BY-NC-SA 4.0，只限非商業用途</td></tr><tr><th scope="row">Qwen3</th><td>找人名，也可以用來翻譯</td><td>Apache 2.0</td></tr><tr><th scope="row">漫畫辨識與修圖</th><td>comic-text-and-bubble-detector、manga-ocr、RapidOCR、LaMa</td><td>各自的開源授權</td></tr></tbody></table></div>
+</div></section>
 
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">小說：打開章節，按「小說整頁翻譯」；「連續翻譯 ▾」可以連續翻 3／5／10／20 章並存起來，或開「翻到下一章時自動翻譯」</li>
+<section class="band wakaba" id="notes"><div class="w"><div class="cols" style="margin-top:0"><div><h2>需要的環境</h2><ul><li>Windows 10／11（64 位元）</li><li>建議 NVIDIA 顯示卡、顯示卡記憶體 8 GB 以上。AMD、Intel 或沒有顯示卡也能用，速度較慢</li><li>安裝約需 5 GB，翻譯模型另外約 5 GB</li><li>Android 10 以上；iPhone 用 Safari</li></ul></div><div><h2>注意事項</h2><ul><li>譯文由模型產生，可能有錯字、漏譯或人稱錯誤</li><li>程式不提供小說或漫畫，請只翻譯你有權閱讀的內容</li><li>安裝程式沒有數位簽章，Windows 可能跳出警告</li><li>連線 QR 碼裡有連線密碼，不要給別人看</li></ul></div></div></div></section>
 
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">往下捲的漫畫：按「漫畫整頁翻譯」；連續翻譯會自動捲動、存起來、換下一話</li>
+<section class="band" id="faq"><div class="w"><h2>常見問題</h2><div class="faq"><details><summary>手機連不上電腦？</summary><p>手機和電腦要在同一個 Wi-Fi，伺服器要啟動，Windows 的網路要設成「私人網路」。還是不行時，按啟動器的「自我檢查」。</p></details><details><summary>第一次翻譯比較慢？</summary><p>模型要先載入顯示卡，約 30～60 秒，畫面上會顯示進度。</p></details><details><summary>iPhone 有 App 嗎？</summary><p>沒有，用 Safari 的網頁版，可以加入主畫面。</p></details><details><summary>換電腦或重灌時，書庫和人名表怎麼保留？</summary><p>先按「備份與還原…」存成一個檔案，重新安裝後再還原。手機的書庫可以先備份到電腦。</p></details><details><summary>怎麼解除安裝？</summary><p>雙擊安裝資料夾裡的 uninstall.bat。想保留資料時，先勾選備份。</p></details></div></div></section>
 
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">一頁一頁翻的漫畫：按「螢幕翻譯」，或在連續翻譯選翻頁方向和頁數，翻到最後一頁自己停下來</li>
+<section class="band sora" id="feedback"><div class="w">
+<h2>回報問題</h2>
+<div class="cols">
+<div><p>寄 Email 給作者，或在 GitHub 留言（要有帳號，內容公開）。</p>
+<div class="btns" style="margin:24px 0 18px"><a class="btn main" href="mailto:an4372657@gmail.com?subject=%E8%BC%95%E6%BC%AB%E7%BF%BB%20%E5%95%8F%E9%A1%8C%E5%9B%9E%E5%A0%B1&amp;body=%E8%BC%95%E6%BC%AB%E7%BF%BB%E7%89%88%E6%9C%AC%EF%BC%9A%0A%E8%A3%9D%E7%BD%AE%EF%BC%88%E9%9B%BB%E8%85%A6%EF%BC%8FAndroid%EF%BC%8FiPhone%EF%BC%89%EF%BC%9A%0A%E5%81%9A%E4%BA%86%E4%BB%80%E9%BA%BC%EF%BC%9A%0A%E9%A0%90%E6%9C%9F%E6%9C%83%E6%80%8E%E6%A8%A3%EF%BC%9A%0A%E5%AF%A6%E9%9A%9B%E7%99%BC%E7%94%9F%E4%BB%80%E9%BA%BC%EF%BC%9A%0A%0A%EF%BC%88%E5%8F%AF%E4%BB%A5%E9%99%84%E4%B8%8A%E6%88%AA%E5%9C%96%E3%80%81%E8%9E%A2%E5%B9%95%E9%8C%84%E5%BD%B1%E6%88%96%E8%A8%BA%E6%96%B7%E5%8C%85%EF%BC%89%0A">用 Email 回報</a><a class="btn" href="https://github.com/Andy1351/qingmanfan/issues/new">在 GitHub 回報</a></div>
+<p>Email：<a href="mailto:an4372657@gmail.com">an4372657@gmail.com</a><br><a href="https://github.com/Andy1351/qingmanfan/issues">看別人回報過的問題</a></p></div>
+<div><h3>請附上</h3><ul><li>輕漫翻的版本和使用的裝置</li><li>做了什麼、發生什麼，有截圖更好</li><li>電腦版的診斷包：「自我檢查」裡的「匯出診斷包」</li></ul></div>
+</div></div></section>
 
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">翻好的內容在「離線書庫」，沒網路也能看</li>
-
-</ul>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-size: 21px; font-weight: 700">Android App</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">從 GitHub 下載「輕漫翻 手機版 App」（.apk）安裝。第一次打開，在電腦的輕漫翻按「連線 QR…」，App 的「設定 → 掃描 QR 碼連線」掃描就連好。</p>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
-
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">上方有小說、漫畫網站按鈕；打開章節後按「小說整頁」「漫畫整頁」</li>
-
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">「設定 → 這一頁 → 連續翻譯…」可以一次翻好幾章、好幾話並存起來</li>
-
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">不連電腦時：在「設定 → 翻譯引擎」下載手機上的 Sakura、Qwen 或 Google 離線翻譯來翻小說</li>
-
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">網址變了（換了 Wi-Fi）就按「自動搜尋電腦」</li>
-
-</ul>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-size: 21px; font-weight: 700">iPhone／網頁版</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">用 Safari 打開電腦版顯示的網址（或掃「iPhone／網頁」那張 QR 碼），建議「分享 → 加入主畫面」，以後都從主畫面圖示打開。</p>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
-
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">「瀏覽」分頁：遙控電腦上的瀏覽器開網站，切換「翻譯小說／漫畫／網頁」，各有連續翻譯並存起來</li>
-
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">書籤翻譯：在「設定 → 瀏覽」複製書籤，存成 Safari 書籤；之後在小說網頁點它，日文就地換成中文（要用 https 網址）</li>
-
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">「書庫 → 離線」：存起來的章節存在 iPhone 上，電腦關機也能讀</li>
-
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">Safari 分頁和主畫面圖示的書庫是分開的，平常固定用同一個</li>
-
-</ul>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-size: 21px; font-weight: 700">出門在外</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">手機和電腦都安裝 Tailscale、登入同一個帳號，家裡的電腦保持開機、伺服器執行中，就能在外面連回去翻譯。</p>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
-
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">電腦版按「啟用 https 網址」，iPhone 用那個 https 網址打開，Safari 不會跳警告</li>
-
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">在家也用同一個網址，離線書庫才不會分成兩份</li>
-
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">只想在外面讀已經翻好的章節：出門前先用連續翻譯存進離線書庫，電腦關機也能讀</li>
-
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">不要把伺服器直接開放到網際網路上，請保留連線密碼</li>
-
-</ul>
-</div>
-
-</div>
-<div id="backup" style="display: flex; flex-direction: column; gap: 10px; margin-top: 28px; scroll-margin-top: 80px">
-<h2 style="margin: 0; font-size: 28px; font-weight: 900">備份與還原</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #3B4B63">換電腦、重灌或解除安裝前，把書庫和人名表存一份，重新安裝後再放回來。手機 App 和網頁的書庫備份、從資料夾還原，需要 v1.1.2 以後的版本。</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 20px">
-
-<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-size: 21px; font-weight: 700">備份</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">電腦上的備份是一個 zip 檔，存在你選的位置，不會上傳到任何地方。</p>
-<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px">
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">手機 App 或網頁版：打開離線書庫，按「備份到電腦」。也可以勾選「存進書庫後自動備份到電腦」（預設關閉）</li>
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">電腦：在輕漫翻按「備份與還原…」→「備份…」，選擇存檔位置。電腦閱讀器的書庫、人名表、閱讀器設定，和手機、網頁已經備份到電腦的書庫，會一起包進去</li>
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">解除安裝時也可以勾選「刪除前先把人名表、離線書庫備份到桌面」，會在桌面存一個 zip；備份沒有成功時，不會刪除任何東西</li>
-</ol>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-size: 21px; font-weight: 700">還原</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">先還原電腦，再到手機 App 或網頁拿回各自的書庫。</p>
-<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px">
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">電腦：停止伺服器、關閉閱讀器，按「備份與還原…」→「從備份檔還原…」，選擇 zip。舊版解除安裝留在桌面的「翻譯備份」資料夾，用「從資料夾還原…」</li>
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">重新開啟輕漫翻，啟動伺服器</li>
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">手機 App 或網頁版：連上電腦，打開離線書庫，按「從電腦還原」</li>
-</ol>
-</div>
-
-</div>
-<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 24px 28px; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-size: 18px; font-weight: 700">備份前請先知道</h3>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">在電腦還原，會用備份取代目前的書庫、人名表和閱讀器設定，不是合併；取代之前會先把目前的資料存到「文件\輕漫翻備份」</li>
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">手機 App 和網頁的「從電腦還原」只補上缺少的章節，不會改動已經有的章節</li>
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">手機 App 和網頁的備份是分開的，不能互相還原</li>
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">在手機或網頁刪除章節，不會刪掉電腦上的備份；要刪除，請到「隱私與資料」</li>
-<li style="font-size: 15px; line-height: 1.8; color: #3B4B63">備份檔裡沒有連線密碼、網站的登入資料和程式紀錄；換電腦後要重新掃描連線 QR 碼</li>
-</ul>
-</div>
-</div>
-</section>
-
-<section id="models" style="padding: 72px 24px; background: #FFFFFF; border-top: 1px solid #DCE6F2; border-bottom: 1px solid #DCE6F2">
-<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-size: 32px; font-weight: 900">使用的模型</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #3B4B63">翻譯模型透過 Ollama 在電腦上執行，在程式的「伺服器」頁按「下載／更新這個模型」才會下載。程式會讀電腦的記憶體和顯示卡，只列出放得進的大小。模型檔不包在輕漫翻裡，權利屬於各自的作者。</p>
-</div>
-<div style="overflow-x: auto">
-<table class="t" style="width: 100%; min-width: 720px">
-<thead>
-<tr><th scope="col" style="width: 22%">模型</th><th scope="col" style="width: 38%">用在哪裡</th><th scope="col" style="width: 18%">大小</th><th scope="col" style="width: 22%">授權</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">Sakura（SakuraLLM）</th><td>主要的翻譯模型，專為日文輕小說、動漫翻中文訓練</td><td>7B 約 4.3／6.3 GB；14B 約 8.2～12.1 GB</td><td>CC BY-NC-SA 4.0，只限非商業用途</td></tr>
-<tr><th scope="row">Qwen3（Qwen 團隊）</th><td>輔助模型：自動找人名、補翻 Sakura 翻不出來的句子；也可以當主要翻譯</td><td>1.7B～32B；8B 約 5.2 GB</td><td>Apache 2.0</td></tr>
-<tr><th scope="row">comic-text-and-bubble-detector</th><td>找出漫畫圖片裡的文字和對話框位置</td><td>第一次翻漫畫時自動下載</td><td>依模型頁面</td></tr>
-<tr><th scope="row">manga-ocr、RapidOCR</th><td>讀出漫畫圖片裡的日文</td><td>隨程式安裝</td><td>各自的開源授權</td></tr>
-<tr><th scope="row">LaMa</th><td>擦掉圖片裡的原文，補回背景</td><td>隨程式安裝</td><td>各自的開源授權</td></tr>
-<tr><th scope="row">手機上的模型</th><td>Android App 不連電腦時自己翻小說：Sakura 1.5B／7B、Qwen3 0.6B、Google 離線翻譯（ML Kit）</td><td>約 1～4.3 GB</td><td>同上；ML Kit 依 Google 條款</td></tr>
-</tbody>
-</table>
-</div>
-<p style="margin: 0; font-size: 14px; line-height: 1.8; color: #4A5A70">一般建議：顯示卡記憶體 8 GB 的電腦用 Sakura 7B 翻譯、Qwen3 8B 找人名。兩個模型不能同時放進 8 GB 顯示卡，換模型時要等 30～60 秒，畫面上會顯示正在換。</p>
-</div>
-</section>
-
-<section id="notes" style="padding: 72px 24px">
-<div style="max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-size: 28px; font-weight: 900">需要的環境</h2>
-<ul style="margin: 0; padding-left: 22px; font-size: 15px; line-height: 2; color: #3B4B63">
-<li>電腦：Windows 10／11（64 位元）</li>
-<li>NVIDIA 顯示卡：翻譯和漫畫圖片處理都用顯示卡</li>
-<li>AMD／Intel 顯示卡：翻譯模型由 Ollama 用顯示卡執行（AMD 用 ROCm 或 Vulkan），漫畫圖片的辨識與擦字用處理器，速度較慢</li>
-<li>建議顯示卡記憶體 8 GB 以上；沒有顯示卡也能用處理器，速度較慢</li>
-<li>Python 3.10～3.12、Visual C++ 可轉散發套件、Ollama：電腦沒有時，安裝程式會列出來，你勾選同意才從官方網站下載</li>
-<li>安裝下載約 5 GB（沒有 NVIDIA 顯示卡時約 2 GB）；每個翻譯模型另外約 5 GB</li>
-<li>Android App：Android 10 以上、64 位元（arm64）</li>
-<li>iPhone：Safari；出門在外連線要用 https 網址</li>
-</ul>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-size: 28px; font-weight: 900">注意事項</h2>
-<ul style="margin: 0; padding-left: 22px; font-size: 15px; line-height: 2; color: #3B4B63">
-<li>翻譯由模型產生，可能有錯字、漏譯、人稱或性別錯誤，只供參考</li>
-<li>程式不內建任何小說或漫畫，請只翻譯你有權閱讀的內容，離線書庫的譯文只供個人使用</li>
-<li>Sakura 模型只限非商業用途</li>
-<li>安裝程式沒有數位簽章，Windows SmartScreen 或防毒軟體可能跳出警告；請只從本頁的 GitHub 下載</li>
-<li>翻譯時顯示卡會滿載，電腦會變熱、風扇變大聲，同時玩遊戲會變慢</li>
-<li>連線 QR 碼裡有連線密碼，不要截圖給別人</li>
-<li>遙控瀏覽器開的是電腦上的瀏覽器，不建議在裡面登入重要帳號</li>
-<li>Android App 不是從 Google Play 安裝，安裝時要允許「安裝不明應用程式」</li>
-</ul>
-</div>
-</div>
-</section>
-
-<section id="faq" style="padding: 72px 24px; background: #FFFFFF; border-top: 1px solid #DCE6F2; border-bottom: 1px solid #DCE6F2">
-<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0 0 4px; font-size: 32px; font-weight: 900">常見問題</h2>
-
-<details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
-<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">手機連不上電腦？</summary>
-<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">確認手機和電腦連同一個 Wi-Fi、電腦的伺服器已啟動。Windows 把網路設成「公用網路」時會擋住手機，請改成「私人網路」。還是不行，按啟動器的「自我檢查」，它會用白話寫出哪裡不對、怎麼處理。</p>
-</details>
-
-<details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
-<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">第一次翻譯為什麼比較慢？</summary>
-<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">模型要先載入顯示卡，第一次約需 30～60 秒，畫面上會顯示正在載入。找人名時要換另一個模型，翻完會自動換回來。</p>
-</details>
-
-<details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
-<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">人名翻得不一致怎麼辦？</summary>
-<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">打開「人名表」，把那個名字改成你要的譯名並儲存，之後的章節都會照人名表翻。</p>
-</details>
-
-<details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
-<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">AMD 顯示卡可以用嗎？</summary>
-<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">可以。翻譯模型（Sakura、Qwen3）由 Ollama 用 AMD 顯示卡執行：RX 7000、9000 系列用 ROCm，其他 Radeon 用顯示卡驅動裡的 Vulkan，請先安裝最新的 AMD 驅動。漫畫圖片的辨識與擦字只支援 NVIDIA 顯示卡，在 AMD 電腦上用處理器執行，每頁會慢一些；小說不受影響。安裝程式會自動裝小很多的處理器版 PyTorch。</p>
-</details>
-
-<details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
-<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">沒有顯示卡可以用嗎？</summary>
-<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">可以，全部改用處理器執行，速度慢很多。程式會依你的電腦列出跑得動的模型大小。</p>
-</details>
-
-<details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
-<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">iPhone 有 App 嗎？</summary>
-<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">沒有，iPhone 用 Safari 的網頁版。加入主畫面後用起來像 App，離線書庫也存在 iPhone 上。</p>
-</details>
-
-<details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
-<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">重新安裝後，書庫和人名表怎麼放回來？</summary>
-<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">解除安裝前要先備份，沒有備份就不能還原。做法請看上面的<a href="#backup">備份與還原</a>。程式內更新不會動到這些資料，不需要還原。</p>
-</details>
-
-<details style="border: 1px solid #DCE6F2; border-radius: 12px; padding: 16px 20px; background: #F8FBFE">
-<summary style="font-size: 17px; font-weight: 700; cursor: pointer; min-height: 28px">怎麼解除安裝？</summary>
-<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #3B4B63">在安裝資料夾雙擊 uninstall.bat，或到 Windows「設定 → 應用程式」。想保留書庫和人名表，請先勾選備份。Python、Ollama 和已下載的模型要另外在「應用程式」解除安裝。</p>
-</details>
-
-</div>
-</section>
-
-<section id="feedback" style="padding: 72px 24px">
-<div style="max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px; align-items: start">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: 32px; font-weight: 900">回饋問題</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #3B4B63">遇到錯誤、翻譯很怪，或有想要的功能，可以用 Email 寄給作者，或到 GitHub 的 Issues 頁面留言（要有 GitHub 帳號）。在 GitHub 留言時，作者也會收到 Email 通知。</p>
-<div style="display: flex; gap: 12px; flex-wrap: wrap">
-<a class="btn" href="mailto:an4372657@gmail.com?subject=%E8%BC%95%E6%BC%AB%E7%BF%BB%20%E5%95%8F%E9%A1%8C%E5%9B%9E%E5%A0%B1&amp;body=%E8%BC%95%E6%BC%AB%E7%BF%BB%E7%89%88%E6%9C%AC%EF%BC%9A%0A%E8%A3%9D%E7%BD%AE%EF%BC%88%E9%9B%BB%E8%85%A6%EF%BC%8FAndroid%EF%BC%8FiPhone%EF%BC%89%EF%BC%9A%0A%E5%81%9A%E4%BA%86%E4%BB%80%E9%BA%BC%EF%BC%9A%0A%E9%A0%90%E6%9C%9F%E6%9C%83%E6%80%8E%E6%A8%A3%EF%BC%9A%0A%E5%AF%A6%E9%9A%9B%E7%99%BC%E7%94%9F%E4%BB%80%E9%BA%BC%EF%BC%9A%0A%0A%EF%BC%88%E5%8F%AF%E4%BB%A5%E9%99%84%E4%B8%8A%E6%88%AA%E5%9C%96%E3%80%81%E8%9E%A2%E5%B9%95%E9%8C%84%E5%BD%B1%E6%88%96%E8%A8%BA%E6%96%B7%E5%8C%85%EF%BC%89%0A" style="text-decoration: none; background: #2F6FD0; color: #FFFFFF; font-weight: 700; font-size: 16px; padding: 12px 22px; border-radius: 12px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">用 Email 回報</a>
-<a class="ghost" href="https://github.com/Andy1351/qingmanfan/issues/new" style="text-decoration: none; color: #1E5FB4; font-size: 16px; padding: 12px 20px; border-radius: 12px; border: 1px solid #9EC2EC; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">在 GitHub 回報</a>
-<a class="ghost" href="https://github.com/Andy1351/qingmanfan/issues" style="text-decoration: none; color: #1E5FB4; font-size: 16px; padding: 12px 20px; border-radius: 12px; border: 1px solid #9EC2EC; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">看別人回報過的問題</a>
-</div>
-<p style="margin: 0; font-size: 14px; color: #4A5A70">Email：<a href="mailto:an4372657@gmail.com">an4372657@gmail.com</a></p>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #DCE6F2; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-size: 18px; font-weight: 700">回報時請附上</h3>
-<ol style="margin: 0; padding-left: 22px; font-size: 15px; line-height: 1.9; color: #3B4B63">
-<li>輕漫翻的版本（程式的「設定 → 關於」）和你用的裝置：電腦、Android 或 iPhone</li>
-<li>做了什麼、預期會怎樣、實際發生什麼</li>
-<li>截圖或螢幕錄影</li>
-<li>電腦版的診斷包：啟動器按「自我檢查」→「匯出診斷包」</li>
-</ol>
-<p style="margin: 0; font-size: 14px; line-height: 1.8; color: #4A5A70">診斷包裡的連線密碼已經遮住，但紀錄可能有你看過的網址和作品名稱，傳之前可以先打開看看。GitHub Issues 的內容是公開的，Email 只有作者看得到。</p>
-</div>
-</div>
-</section>
-
-<section id="legal" style="padding: 72px 24px; background: #FFFFFF; border-top: 1px solid #DCE6F2">
-<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; font-size: 32px; font-weight: 900">聲明</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
-<div style="border: 1px solid #DCE6F2; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px; background: #F8FBFE">
-<h3 style="margin: 0; font-size: 18px; font-weight: 700">使用條款暨免責聲明</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">本程式是非官方的個人作品，與任何作者、出版社、網站及第三方都沒有關係。按「現況」免費提供，不保證翻譯正確或不會出錯；因使用而產生的任何損害，作者不負責。</p>
-</div>
-<div style="border: 1px solid #DCE6F2; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px; background: #F8FBFE">
-<h3 style="margin: 0; font-size: 18px; font-weight: 700">隱私權政策</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">作者沒有伺服器，不收集你的資料，沒有廣告和遙測。書庫、人名表、設定都只存在你自己的裝置。檢查更新只向 GitHub 送出程式名稱和版本號，可以在設定裡關閉。</p>
-</div>
-<div style="border: 1px solid #DCE6F2; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px; background: #F8FBFE">
-<h3 style="margin: 0; font-size: 18px; font-weight: 700">著作權與第三方授權</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B4B63">請自行確保你有權閱讀、翻譯所處理的內容，並遵守著作權法和各網站的規範。Python、Ollama、各模型等第三方軟體各有自己的授權；Sakura 只限非商業用途。</p>
-</div>
-</div>
-<div><a class="ghost" href="legal.html" style="text-decoration: none; color: #1E5FB4; font-weight: 500; font-size: 16px; padding: 12px 20px; border-radius: 12px; border: 1px solid #9EC2EC; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">閱讀完整條款、隱私權政策與第三方授權</a></div>
-<p style="margin: 0; font-size: 14px; color: #4A5A70">程式裡也看得到：電腦版「法律與隱私」、網頁和手機 App 的「設定 → 關於」、程式資料夾的「免責聲明.md」「第三方授權.md」。</p>
-</div>
-</section>
-
-<footer style="padding: 32px 24px 48px; border-top: 1px solid #DCE6F2">
-<div style="max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: #4A5A70">
-<span>輕漫翻　非官方個人作品</span>
-<a href="https://github.com/Andy1351/qingmanfan">github.com/Andy1351/qingmanfan</a>
-</div>
-</footer>
-
-</div>
+<section class="band" id="legal"><div class="w">
+<h2>聲明</h2>
+<p style="margin:20px 0 26px;max-width:44em">本程式是非官方的個人作品，與任何作者、出版社、網站都沒有關係，按「現況」免費提供，不保證翻譯正確。作者沒有伺服器，不收集你的資料；書庫和設定只存在你的裝置。</p>
+<a class="btn" href="legal.html">使用條款、隱私權政策與第三方授權</a>
+</div></section>
+</main>
+<footer><div class="w"><span>輕漫翻，非官方個人作品</span><a href="https://github.com/Andy1351/qingmanfan">github.com/Andy1351/qingmanfan</a></div></footer>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},g=$('#dG'),line=$('#dL'),txt=$('#dT'),bar=$('#dB'),orig=$('#dO'),mg=$('#mg'),nv=$('#nv'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,timer=0,kind='m',st={m:0,n:0};
+function parts(){return kind==='m'?[mg.querySelector('.a'),mg.querySelector('.b'),mg.querySelector('.c')]:[].slice.call(nv.children)}
+function box(){return kind==='m'?mg:nv}
+function show(t,p,o){line.hidden=!t;txt.textContent=t;bar.hidden=p==null;bar.style.setProperty('--p',(p||0)+'%');orig.hidden=!o;if(o)orig.textContent=o}
+function btn(run){g.textContent=run?'停止':'翻譯';g.classList.toggle('run',run)}
+function clear(){clearTimeout(timer);timer=0;parts().forEach(function(e){e.classList.remove('scan')});btn(false)}
+function end(){st[kind]=2;btn(false);timer=0;show(kind==='m'?'翻好了，3 張圖片':'翻完了（6 段）',null,kind==='m'?'原圖':'原文')}
+function run(){clear();box().classList.remove('orig');var a=parts(),n=0;a.forEach(function(e){e.classList.remove('done')});st[kind]=1;btn(true);
+ if(still){a.forEach(function(e){e.classList.add('done')});end();return}
+ (function step(){if(n){a[n-1].classList.remove('scan');a[n-1].classList.add('done')}if(n===a.length){end();return}
+  if(kind==='m')a[n].classList.add('scan');show(kind==='m'?'翻譯圖片 '+(n+1)+' / 3':'翻譯中 '+n+' / 6',n/a.length*100);n++;timer=setTimeout(step,kind==='m'?1100:420)})()}
+g.onclick=function(){if(timer){clear();st[kind]=2;show('已停止，翻好的部分留在畫面上',null,kind==='m'?'原圖':'原文')}else run()};
+orig.onclick=function(){var o=box().classList.toggle('orig');orig.textContent=kind==='m'?(o?'譯圖':'原圖'):(o?'譯文':'原文')};
+function pick(k){if(k===kind)return;clear();kind=k;mg.hidden=k!=='m';nv.hidden=k!=='n';$('#kM').setAttribute('aria-selected',k==='m');$('#kN').setAttribute('aria-selected',k==='n');$('#dA').textContent=k==='m'?'https://manga.example/ep/1':'https://novel.example/works/1';show('');run()}
+$('#kM').onclick=function(){pick('m')};$('#kN').onclick=function(){pick('n')};
+setTimeout(function(){if(!st[kind]&&!timer)run()},1600);
+var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+function dev(b){tabs.forEach(function(x){x.setAttribute('aria-selected',x===b);document.getElementById(x.dataset.d).hidden=x!==b})}
+tabs.forEach(function(b,k){b.onclick=function(){dev(b)};b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var x=tabs[(k+d+tabs.length)%tabs.length];x.focus();dev(x)}}});dev(tabs[0]);
+})();
+</script>
 </body>
 </html>
